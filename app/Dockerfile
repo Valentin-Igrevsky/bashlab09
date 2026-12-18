@@ -1,7 +1,7 @@
 FROM python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
 WORKDIR /app
 COPY requirements.txt .
-RUN apk add --no-cache --upgrade busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser
+RUN apk add --no-cache --upgrade busybox=1.38.0-r13 busybox-binsh=1.38.0-r13 ssl_client=1.38.0-r13 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser
 COPY --chown=appuser:appuser app.py wsgi.py ./
 ENV APP_DB_PATH=/tmp/lab09.db
 ENV PYTHONUNBUFFERED=1
