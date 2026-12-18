@@ -1,18 +1,17 @@
 # Лабораторная работа 09. DevSecOps CI/CD на GitHub Actions
 
-| Параметр | Значение |
-|---|---|
-| Автор | Valentin Igrevsky |
-| Электронная почта | valentin.igrevsky@gmail.com |
-| ОС | Kali Linux |
-| Репозиторий | [Valentin-Igrevsky/bashlab09](https://github.com/Valentin-Igrevsky/bashlab09) |
-| Приложение | Python / Flask, SQLite, Docker |
-| Платформа CI | GitHub Actions, ubuntu-latest |
-| Дата проверок | 18 декабря 2026 г. (UTC) |
+| Параметр          | Значение                                                                      |
+|-------------------|-------------------------------------------------------------------------------|
+| Автор             | Valentin Igrevsky                                                             |
+| Электронная почта | valentin.igrevsky@gmail.com                                                   |
+| ОС                | Kali Linux                                                                    |
+| Репозиторий       | [Valentin-Igrevsky/bashlab09](https://github.com/Valentin-Igrevsky/bashlab09) |
+| Приложение        | Python / Flask, SQLite, Docker                                                |
+| Платформа CI      | GitHub Actions, ubuntu-latest                                                 |
 
 ## Задание 1: Создание структуры и подготовка приложения
 
-Создан отдельный репозиторий `bashlab09`, основная ветка — `develop`. Workflow расположен в корневом `.github/workflows/`. Начальное приложение восстановлено из уязвимого коммита `18c0af0` lab08: текущая версия lab08 уже содержит исправления и не подходит для исходного сравнения.
+Создан отдельный репозиторий `bashlab09`, основная ветка - `develop`
 
 ```bash
 mkdir -p lab09/{app,pipeline/{sast,sca,dast},.github/workflows}
@@ -21,7 +20,9 @@ git init -b develop
 git -C ../lab08 show 18c0af0:vulnerable-app/app.py > app/app.py
 ```
 
-Скопированы также Dockerfile, зависимости и учебный `secret.txt`. Для проверки трех собственных правил добавлены демонстрационный SECRET_KEY, маршрут `/calculate` с `eval` и устаревшая зависимость `requests==2.19.1`. Это учебные примеры; реальных ключей в исходниках нет. Исходное задание сохранено в `ASSIGNMENT.md`.
+Скопированы также Dockerfile, зависимости и учебный `secret.txt`. Для проверки трех собственных правил добавлены
+демонстрационный SECRET_KEY, маршрут `/calculate` с `eval` и устаревшая зависимость `requests==2.19.1`. Это учебные
+примеры; реальных ключей в исходниках нет. Исходное задание сохранено в `ASSIGNMENT.md`.
 
 ```text
 .github/workflows/devsecops.yml
@@ -56,15 +57,19 @@ Set-Cookie: session=guest-session-id; Path=/
 Connection: close
 ```
 
-Главная страница возвращала HTTP 200 и ссылки на `/echo`, `/search`, `/login`, `/profile`, `/admin`, `/files/`. Порт опубликован только на `127.0.0.1:8080`. Docker Compose создал контейнер `lab09-app-1` и сеть `lab09_default`.
+Главная страница возвращала HTTP 200 и ссылки на `/echo`, `/search`, `/login`, `/profile`, `/admin`, `/files/`. Порт
+опубликован только на `127.0.0.1:8080`. Docker Compose создал контейнер `lab09-app-1` и сеть `lab09_default`.
 
 ---
 
 ## Задание 3: Настройка GitHub Actions
 
-Создан workflow `DevSecOps Pipeline` с пятью jobs. `sast` и `sca` выполняются независимо; `build-and-scan` ожидает оба, `dast` — сборку, `report` запускается с `if: always()`.
+Создан workflow `DevSecOps Pipeline` с пятью jobs. `sast` и `sca` выполняются независимо; `build-and-scan` ожидает оба,
+`dast` - сборку, `report` запускается с `if: always()`.
 
-Все внешние actions закреплены по SHA коммита. Токен имеет только `contents: read`, сохранение checkout-учетных данных и создание ZAP issues отключены. Для готовности стенда используется HTTP-проверка с ограниченным числом повторов; остановка выполняется всегда.
+Все внешние actions закреплены по SHA коммита. Токен имеет только `contents: read`, сохранение checkout-учетных данных и
+создание ZAP issues отключены. Для готовности стенда используется HTTP-проверка с ограниченным числом повторов;
+остановка выполняется всегда.
 
 Ниже итоговый workflow в режиме аудита:
 
@@ -72,10 +77,10 @@ Connection: close
 name: DevSecOps Pipeline
 on:
   push:
-    branches: [develop, main, quality-gates]
-    paths-ignore: ['report-lab09.md', 'evidence/**', 'README.md']
+    branches: [ develop, main, quality-gates ]
+    paths-ignore: [ 'report-lab09.md', 'evidence/**', 'README.md' ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
     inputs:
       isolate_dast:
@@ -89,7 +94,7 @@ env:
   APP_PORT: '8080'
 jobs:
   sast:
-    name: SAST — Semgrep + Checkov
+    name: SAST - Semgrep + Checkov
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -117,7 +122,7 @@ jobs:
           path: pipeline/sast/*-report.json
           if-no-files-found: error
   sca:
-    name: SCA — Dependency-Check
+    name: SCA - Dependency-Check
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -161,7 +166,7 @@ jobs:
     name: Build + Trivy Image Scan
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: [sast, sca]
+    needs: [ sast, sca ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -186,7 +191,7 @@ jobs:
           path: pipeline/trivy-report.json
           if-no-files-found: error
   dast:
-    name: DAST — OWASP ZAP
+    name: DAST - OWASP ZAP
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: build-and-scan
@@ -234,7 +239,7 @@ jobs:
     name: Unified Report
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: [sast, sca, build-and-scan, dast]
+    needs: [ sast, sca, build-and-scan, dast ]
     if: always()
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -261,12 +266,13 @@ jobs:
 
 ## Задание 4: Собственные правила Semgrep
 
-Добавлены три правила: интерполяция SQL, строковый SECRET_KEY и `eval`. Команда без `--error` сохраняет находки, не блокируя аудит; ошибки конфигурации остаются ошибками job.
+Добавлены три правила: интерполяция SQL, строковый SECRET_KEY и `eval`. Команда без `--error` сохраняет находки, не
+блокируя аудит; ошибки конфигурации остаются ошибками job.
 
 ```yaml
 rules:
   - id: python-sql-injection
-    languages: [python]
+    languages: [ python ]
     severity: ERROR
     message: User input is interpolated into SQL; use placeholders and parameters.
     metadata:
@@ -280,7 +286,7 @@ rules:
           - pattern: $CUR.execute(f"...", ...)
       - pattern-regex: (?is)\b(SELECT|INSERT|UPDATE|DELETE)\b
   - id: python-hardcoded-secret
-    languages: [python]
+    languages: [ python ]
     severity: ERROR
     message: A secret is embedded in source; obtain a secret value at runtime.
     metadata:
@@ -288,7 +294,7 @@ rules:
     patterns:
       - pattern: $APP.config["SECRET_KEY"] = "..."
   - id: python-unsafe-eval
-    languages: [python]
+    languages: [ python ]
     severity: ERROR
     message: eval can execute arbitrary Python; use explicitly allowed operations.
     metadata:
@@ -300,7 +306,8 @@ rules:
 
 ## Задание 5: Конфигурация Checkov
 
-Проверяется `app/Dockerfile` в рамках `dockerfile`. Docker Compose этим framework не анализируется. `soft-fail` включает аудит, `skip-download` исключает загрузку дополнительных проверок.
+Проверяется `app/Dockerfile` в рамках `dockerfile`. Docker Compose этим framework не анализируется. `soft-fail` включает
+аудит, `skip-download` исключает загрузку дополнительных проверок.
 
 ```yaml
 framework:
@@ -322,9 +329,13 @@ checkov --config-file pipeline/sast/checkov-config.yaml > pipeline/sast/checkov-
 
 ## Задание 6: Локальный скрипт OWASP Dependency-Check
 
-Использован Dependency-Check 11.1.1 с совместимой базой H2 из lab07. Время последнего изменения NVD в снимке — `2026-12-17T20:37:16Z`. Без ключа NVD CI восстанавливает этот снимок из релиза и кэширует его; SHA256 проверяется перед распаковкой. Версия 11.1.1 выбрана для совместимости со снимком, а не как заявление об актуальности движка.
+Использован Dependency-Check 11.1.1 с совместимой базой H2 из lab07. Время последнего изменения NVD в снимке -
+`2026-12-17T20:37:16Z`. Без ключа NVD CI восстанавливает этот снимок из релиза и кэширует его; SHA256 проверяется перед
+распаковкой. Версия 11.1.1 выбрана для совместимости со снимком, а не как заявление об актуальности движка.
 
-Экспериментальный pip analyzer включен. Для Flask, Werkzeug и Requests добавлены hints с вендорами CPE: без них исходное сопоставление пропускало CVE этих пакетов. Hints добавляют сведения о компонентах и не подавляют уязвимости. Sonatype OSS Index, RetireJS и KEV отключены; результаты относятся к базе NVD указанной даты.
+Экспериментальный pip analyzer включен. Для Flask, Werkzeug и Requests добавлены hints с вендорами CPE: без них исходное
+сопоставление пропускало CVE этих пакетов. Hints добавляют сведения о компонентах и не подавляют уязвимости. Sonatype
+OSS Index, RetireJS и KEV отключены; результаты относятся к базе NVD указанной даты.
 
 ```bash
 #!/usr/bin/env bash
@@ -353,7 +364,10 @@ if (( status != 0 && status != 1 )); then exit "$status"; fi
 if [[ ${SCA_GATE:-audit} == block ]]; then exit "$status"; fi
 ```
 
-В CI используется Java 21 и официальный ZIP CLI с проверкой SHA256. В локальном окружении анализ выполнен установленным CLI; данные скопированы в каталог лабораторной. Порог SCA — CVSS 9; максимальный CVSS исходных находок равен 7.5, поэтому этот порог не срабатывал. `SCA_GATE=block` позволяет применять код возврата сканера; штатный режим лабораторной — аудит. Для обновления базы предусмотрен `DC_UPDATE=1`, ключ передается через окружение.
+В CI используется Java 21 и официальный ZIP CLI с проверкой SHA256. В локальном окружении анализ выполнен установленным
+CLI; данные скопированы в каталог лабораторной. Порог SCA - CVSS 9; максимальный CVSS исходных находок равен 7.5,
+поэтому этот порог не срабатывал. `SCA_GATE=block` позволяет применять код возврата сканера; штатный режим
+лабораторной - аудит. Для обновления базы предусмотрен `DC_UPDATE=1`, ключ передается через окружение.
 
 Метаданные использованного снимка:
 
@@ -378,7 +392,8 @@ if [[ ${SCA_GATE:-audit} == block ]]; then exit "$status"; fi
 
 ## Задание 7: Локальный скрипт OWASP ZAP
 
-ZAP 2.17.1 закреплен по digest. Скрипт проверен локально до исправлений и после исправления логики приложения. Baseline обходит страницы и выполняет пассивные проверки, не посылая активные SQLi/XSS payload.
+ZAP 2.17.1 закреплен по digest. Скрипт проверен локально до исправлений и после исправления логики приложения. Baseline
+обходит страницы и выполняет пассивные проверки, не посылая активные SQLi/XSS payload.
 
 ```bash
 #!/usr/bin/env bash
@@ -402,13 +417,16 @@ if (( status > 2 )); then exit "$status"; fi
 if [[ ${DAST_GATE:-audit} == block ]]; then exit "$status"; fi
 ```
 
-Коды ZAP 1/2 принимаются в аудите при наличии JSON; технические ошибки не маскируются. `DAST_GATE=block` передает код сканера вызывающему процессу. Файлы разных прогонов дополнительно сохранены раздельно в `evidence/`.
+Коды ZAP 1/2 принимаются в аудите при наличии JSON; технические ошибки не маскируются. `DAST_GATE=block` передает код
+сканера вызывающему процессу. Файлы разных прогонов дополнительно сохранены раздельно в `evidence/`.
 
 ---
 
 ## Задание 8: Политика FAIL, WARN и IGNORE для ZAP
 
-В конфигурации поля разделены табуляцией. FAIL/WARN — решения политики конвейера, встроенный Risk alert при этом не меняется. По условию лабораторной отсутствие CSP, anti-clickjacking и раскрытие Server включены в FAIL, хотя их оценки ZAP — Medium/Low.
+В конфигурации поля разделены табуляцией. FAIL/WARN - решения политики конвейера, встроенный Risk alert при этом не
+меняется. По условию лабораторной отсутствие CSP, anti-clickjacking и раскрытие Server включены в FAIL, хотя их оценки
+ZAP - Medium/Low.
 
 ```text
 # Rule ID<TAB>Action<TAB>Description. Actions are policy, not ZAP severity.
@@ -431,15 +449,20 @@ if [[ ${DAST_GATE:-audit} == block ]]; then exit "$status"; fi
 40019	FAIL	(Active-only MySQL Injection; not executed by baseline)
 ```
 
-Информационные наблюдения о форме входа и сессии игнорируются при блокировке. Username в URL поиска — публичное значение учебного справочника, контекстная утечка секрета не подтверждена. Эти три alert остаются в JSON и сводном отчете. Правила 40012–40019 относятся к active scan и в baseline не выполняются.
+Информационные наблюдения о форме входа и сессии игнорируются при блокировке. Username в URL поиска - публичное значение
+учебного справочника, контекстная утечка секрета не подтверждена. Эти три alert остаются в JSON и сводном отчете.
+Правила 40012–40019 относятся к active scan и в baseline не выполняются.
 
 ---
 
 ## Задание 9: Агрегация отчетов в HTML
 
-`pipeline/merge_reports.py` читает JSON Semgrep, Checkov, Dependency-Check, Trivy и ZAP из скачанных артефактов. Результаты приводятся к общей структуре: источник, ID, уровень, цель, описание, исправление, CVSS и происхождение. Выводятся HTML и нормализованный JSON.
+`pipeline/merge_reports.py` читает JSON Semgrep, Checkov, Dependency-Check, Trivy и ZAP из скачанных артефактов.
+Результаты приводятся к общей структуре: источник, ID, уровень, цель, описание, исправление, CVSS и происхождение.
+Выводятся HTML и нормализованный JSON.
 
-Отсутствующий отчет помечается MISSING с `count: null`, а не нулем уязвимостей. Поврежденный JSON и неоднозначные дубликаты вызывают ошибку. Фрагмент обработки наличия отчетов:
+Отсутствующий отчет помечается MISSING с `count: null`, а не нулем уязвимостей. Поврежденный JSON и неоднозначные
+дубликаты вызывают ошибку. Фрагмент обработки наличия отчетов:
 
 ```python
 def merge(input_dir):
@@ -464,13 +487,16 @@ def merge(input_dir):
 esc = lambda value: html.escape(str(value), quote=True)
 ```
 
-HTML автономный, внешние скрипты не подключаются. Три проверки подтверждают экранирование HTML-инъекций, явное обозначение отсутствующих отчетов и отказ на поврежденном JSON. Находки разных инструментов не считаются уникальными CVE; ZAP учитывается по экземплярам.
+HTML автономный, внешние скрипты не подключаются. Три проверки подтверждают экранирование HTML-инъекций, явное
+обозначение отсутствующих отчетов и отказ на поврежденном JSON. Находки разных инструментов не считаются уникальными
+CVE; ZAP учитывается по экземплярам.
 
 ---
 
 ## Задание 10: Первый коммит и запуск пайплайна
 
-Подписанный коммит структуры — `a7d87db`. Для подготовки релиза базы он сначала отправлен в `bootstrap`, затем создана `develop`. Первый запуск инициирован через `workflow_dispatch`; после этого изменения кода запускали workflow по push.
+Подписанный коммит структуры - `a7d87db`. Для подготовки релиза базы он сначала отправлен в `bootstrap`, затем создана
+`develop`. Первый запуск инициирован через `workflow_dispatch`; после этого изменения кода запускали workflow по push.
 
 ```bash
 git commit -S -m "feat(lab09): add reproducible DevSecOps pipeline skeleton"
@@ -485,7 +511,8 @@ dependency-check: command not found
 Process completed with exit code 127.
 ```
 
-В коммите `ed90295` задан `DC_BIN=/tmp/dc/dependency-check/bin/dependency-check.sh`. Повторный запуск `50236856075` по push завершил все пять jobs успешно и стал исходным прогоном для сравнения:
+В коммите `ed90295` задан `DC_BIN=/tmp/dc/dependency-check/bin/dependency-check.sh`. Повторный запуск `50236856075` по
+push завершил все пять jobs успешно и стал исходным прогоном для сравнения:
 
 ```json
 {
@@ -493,10 +520,10 @@ Process completed with exit code 127.
   "commit": "ed90295",
   "conclusion": "success",
   "jobs": {
-    "SCA — Dependency-Check": "success",
-    "SAST — Semgrep + Checkov": "success",
+    "SCA - Dependency-Check": "success",
+    "SAST - Semgrep + Checkov": "success",
     "Build + Trivy Image Scan": "success",
-    "DAST — OWASP ZAP": "success",
+    "DAST - OWASP ZAP": "success",
     "Unified Report": "success"
   }
 }
@@ -508,22 +535,25 @@ Process completed with exit code 127.
 
 Semgrep нашел **3** срабатывания уровня ERROR:
 
-| Правило | Строка исходного app.py | CWE | Причина |
-|---|---:|---|---|
-| `python-hardcoded-secret` | 13 | CWE-798 | SECRET_KEY записан строкой в коде |
-| `python-sql-injection` | 131 | CWE-89 | Ввод логина и пароля включен в SQL через f-string |
-| `python-unsafe-eval` | 218 | CWE-95 | Параметр expr передается в eval |
+| Правило                   | Строка исходного app.py | CWE     | Причина                                           |
+|---------------------------|------------------------:|---------|---------------------------------------------------|
+| `python-hardcoded-secret` |                      13 | CWE-798 | SECRET_KEY записан строкой в коде                 |
+| `python-sql-injection`    |                     131 | CWE-89  | Ввод логина и пароля включен в SQL через f-string |
+| `python-unsafe-eval`      |                     218 | CWE-95  | Параметр expr передается в eval                   |
 
-Строковый секрет доступен любому читателю исходников. SQLi позволяет изменять условие входа и обходить пароль. `eval` интерпретирует Python-код клиента. Эти места исправлены в приложении.
+Строковый секрет доступен любому читателю исходников. SQLi позволяет изменять условие входа и обходить пароль. `eval`
+интерпретирует Python-код клиента. Эти места исправлены в приложении.
 
-Простое структурное SQL-правило обнаружило `/login`, но пропустило запрос `/search`, исполняемый внутри цикла. Поэтому три срабатывания не являются полным перечнем ошибок приложения. Поиск также параметризован и проверяется регрессионным тестом; для более полного SAST-покрытия требуется развитие taint-анализа.
+Простое структурное SQL-правило обнаружило `/login`, но пропустило запрос `/search`, исполняемый внутри цикла. Поэтому
+три срабатывания не являются полным перечнем ошибок приложения. Поиск также параметризован и проверяется регрессионным
+тестом; для более полного SAST-покрытия требуется развитие taint-анализа.
 
 Checkov обнаружил две проблемы:
 
-| Проверка | Причина | Исправление |
-|---|---|---|
-| CKV_DOCKER_3 | Контейнер запускался без USER | Добавлен appuser, UID 10001 |
-| CKV_DOCKER_2 | Отсутствовал HEALTHCHECK | Добавлена HTTP-проверка через urllib.request |
+| Проверка     | Причина                       | Исправление                                  |
+|--------------|-------------------------------|----------------------------------------------|
+| CKV_DOCKER_3 | Контейнер запускался без USER | Добавлен appuser, UID 10001                  |
+| CKV_DOCKER_2 | Отсутствовал HEALTHCHECK      | Добавлена HTTP-проверка через urllib.request |
 
 Исходная сводка Checkov:
 
@@ -538,59 +568,73 @@ Checkov обнаружил две проблемы:
 }
 ```
 
-Отсутствие HEALTHCHECK влияет на наблюдаемость и обнаружение отказа; само по себе оно не доказывает отдельную эксплуатацию. После исправлений Checkov не имеет failed/parsing errors.
+Отсутствие HEALTHCHECK влияет на наблюдаемость и обнаружение отказа; само по себе оно не доказывает отдельную
+эксплуатацию. После исправлений Checkov не имеет failed/parsing errors.
 
 ---
 
 ## Задание 12: Анализ результатов SCA
 
-Dependency-Check выявил **11 CVE** в трех прямых зависимостях. CVSS ниже взят из сохраненного JSON NVD, а рекомендуемые версии соответствуют фактически установленным после исправлений:
+Dependency-Check выявил **11 CVE** в трех прямых зависимостях. CVSS ниже взят из сохраненного JSON NVD, а рекомендуемые
+версии соответствуют фактически установленным после исправлений:
 
-| Пакет / версия | CVE | CVSS | Описание | Обновление |
-|---|---|---:|---|---|
-| flask:2.2.5 | CVE-2026-27205 | 4.3 | Неполная установка Vary: Cookie при обращении к сессии; возможна утечка через кэширующий прокси. | 3.1.3 |
-| requests:2.19.1 | CVE-2018-18074 | 7.5 | Authorization сохраняется при переходе HTTPS → HTTP на том же хосте. | 2.34.2 |
-| requests:2.19.1 | CVE-2023-32681 | 6.1 | Proxy-Authorization может уйти конечному серверу при перенаправлении. | 2.34.2 |
-| requests:2.19.1 | CVE-2026-25645 | 5.5 | Предсказуемый временный путь в extract_zipped_paths; возможна локальная подмена файла. | 2.34.2 |
-| werkzeug:2.2.3 | CVE-2023-46136 | 7.5 | Обработка специально сформированного multipart может исчерпать CPU. | 3.1.9 |
-| werkzeug:2.2.3 | CVE-2024-34069 | 7.5 | При дополнительных условиях атакующий может получить доступ к отладчику и выполнению кода. | 3.1.9 |
-| werkzeug:2.2.3 | CVE-2024-49767 | 7.5 | MultipartParser допускает чрезмерное потребление памяти. | 3.1.9 |
-| werkzeug:2.2.3 | CVE-2024-49766 | 5.3 | На Windows и Python < 3.11 safe_join ошибочно обрабатывает UNC-путь. | 3.1.9 |
-| werkzeug:2.2.3 | CVE-2025-66221 | 5.3 | Windows device names в safe_join могут привести к зависанию чтения. | 3.1.9 |
-| werkzeug:2.2.3 | CVE-2026-21860 | 5.3 | Обход фильтра device names на Windows через расширения и пробелы. | 3.1.9 |
-| werkzeug:2.2.3 | CVE-2026-27199 | 5.3 | Обход фильтра Windows device names через несколько сегментов пути. | 3.1.9 |
+| Пакет / версия  | CVE            | CVSS | Описание                                                                                         | Обновление |
+|-----------------|----------------|-----:|--------------------------------------------------------------------------------------------------|------------|
+| flask:2.2.5     | CVE-2026-27205 |  4.3 | Неполная установка Vary: Cookie при обращении к сессии; возможна утечка через кэширующий прокси. | 3.1.3      |
+| requests:2.19.1 | CVE-2018-18074 |  7.5 | Authorization сохраняется при переходе HTTPS → HTTP на том же хосте.                             | 2.34.2     |
+| requests:2.19.1 | CVE-2023-32681 |  6.1 | Proxy-Authorization может уйти конечному серверу при перенаправлении.                            | 2.34.2     |
+| requests:2.19.1 | CVE-2026-25645 |  5.5 | Предсказуемый временный путь в extract_zipped_paths; возможна локальная подмена файла.           | 2.34.2     |
+| werkzeug:2.2.3  | CVE-2023-46136 |  7.5 | Обработка специально сформированного multipart может исчерпать CPU.                              | 3.1.9      |
+| werkzeug:2.2.3  | CVE-2024-34069 |  7.5 | При дополнительных условиях атакующий может получить доступ к отладчику и выполнению кода.       | 3.1.9      |
+| werkzeug:2.2.3  | CVE-2024-49767 |  7.5 | MultipartParser допускает чрезмерное потребление памяти.                                         | 3.1.9      |
+| werkzeug:2.2.3  | CVE-2024-49766 |  5.3 | На Windows и Python < 3.11 safe_join ошибочно обрабатывает UNC-путь.                             | 3.1.9      |
+| werkzeug:2.2.3  | CVE-2025-66221 |  5.3 | Windows device names в safe_join могут привести к зависанию чтения.                              | 3.1.9      |
+| werkzeug:2.2.3  | CVE-2026-21860 |  5.3 | Обход фильтра device names на Windows через расширения и пробелы.                                | 3.1.9      |
+| werkzeug:2.2.3  | CVE-2026-27199 |  5.3 | Обход фильтра Windows device names через несколько сегментов пути.                               | 3.1.9      |
 
-Условия эксплуатации проверяются отдельно от наличия уязвимого компонента. CVE-2024-49766 неприменима к этому Linux/Python 3.11 стенду; три другие Windows-находки safe_join также не означают подтвержденную эксплуатацию в Linux. Подавления этих CVE не вводились — пакет обновлен.
+Условия эксплуатации проверяются отдельно от наличия уязвимого компонента. CVE-2024-49766 неприменима к этому
+Linux/Python 3.11 стенду; три другие Windows-находки safe_join также не означают подтвержденную эксплуатацию в Linux.
+Подавления этих CVE не вводились - пакет обновлен.
 
-CVE Flask требует подходящего кэширующего прокси и определенного обращения к сессии; такой сценарий здесь не воспроизводился. Requests добавлен как учебная зависимость, уязвимые перенаправления и extract_zipped_paths в приложении не вызываются. SCA сообщает о версиях компонентов, а не доказывает достижимость каждой CVE.
+CVE Flask требует подходящего кэширующего прокси и определенного обращения к сессии; такой сценарий здесь не
+воспроизводился. Requests добавлен как учебная зависимость, уязвимые перенаправления и extract_zipped_paths в приложении
+не вызываются. SCA сообщает о версиях компонентов, а не доказывает достижимость каждой CVE.
 
-В итоговом сканировании прямые и закрепленные транзитивные Python-зависимости не имеют CVE, обнаруженных этой конфигурацией Dependency-Check. Это результат по конкретному снимку NVD, а не гарантия отсутствия всех уязвимостей.
+В итоговом сканировании прямые и закрепленные транзитивные Python-зависимости не имеют CVE, обнаруженных этой
+конфигурацией Dependency-Check. Это результат по конкретному снимку NVD, а не гарантия отсутствия всех уязвимостей.
 
 ---
 
 ## Задание 13: Анализ Trivy и происхождения уязвимостей
 
-Trivy 0.77.0 сканирует только уязвимости с фильтром HIGH,CRITICAL; `ignore-unfixed` не используется. Исходный результат — **70 записей HIGH**, CRITICAL — **0**. Это **28 различных CVE**: одна CVE может затрагивать несколько пакетов.
+Trivy 0.77.0 сканирует только уязвимости с фильтром HIGH,CRITICAL; `ignore-unfixed` не используется. Исходный
+результат - **70 записей HIGH**, CRITICAL - **0**. Это **28 различных CVE**: одна CVE может затрагивать несколько
+пакетов.
 
-| Класс | Записей |
-|---|---:|
-| OS-пакеты Debian 13.8 | 60 |
-| Python-пакеты | 10 |
+| Класс                 | Записей |
+|-----------------------|--------:|
+| OS-пакеты Debian 13.8 |      60 |
+| Python-пакеты         |      10 |
 
-Для определения слоев сопоставлены `Vulnerabilities[].Layer.DiffID`, `Metadata.DiffIDs` и непустые инструкции `ImageConfig.history`:
+Для определения слоев сопоставлены `Vulnerabilities[].Layer.DiffID`, `Metadata.DiffIDs` и непустые инструкции
+`ImageConfig.history`:
 
-| Слой DiffID, начало | Происхождение | Находок |
-|---|---|---:|
-| `sha256:54ae9782e24f4abb…` | Базовый образ | 57 |
-| `sha256:87580868fddd35ea…` | Базовый образ | 2 |
-| `sha256:091c101662453e73…` | Базовый образ | 3 |
-| `sha256:982f743bba14f642…` | pip install приложения | 8 |
+| Слой DiffID, начало        | Происхождение          | Находок |
+|----------------------------|------------------------|--------:|
+| `sha256:54ae9782e24f4abb…` | Базовый образ          |      57 |
+| `sha256:87580868fddd35ea…` | Базовый образ          |       2 |
+| `sha256:091c101662453e73…` | Базовый образ          |       3 |
+| `sha256:982f743bba14f642…` | pip install приложения |       8 |
 
-**62 из 70 записей (88.6%) приходят из базового образа**, включая две Python-находки во встроенном setuptools/wheel. В слое установки зависимостей приложения — 8 записей. Поэтому класс `lang-pkgs` сам по себе не означает слой приложения.
+**62 из 70 записей (88.6%) приходят из базового образа**, включая две Python-находки во встроенном setuptools/wheel. В
+слое установки зависимостей приложения - 8 записей. Поэтому класс `lang-pkgs` сам по себе не означает слой приложения.
 
-Для сокращения поверхности образ Debian slim заменен на закрепленный Python 3.11 Alpine. Обновлены Python-пакеты, pip/setuptools удалены из итогового runtime. Промежуточный образ имел 4 HIGH-записи: CVE-2026-124747 для busybox, busybox-binsh, ssl_client и CVE-2026-119586 для sqlite-libs.
+Для сокращения поверхности образ Debian slim заменен на закрепленный Python 3.11 Alpine. Обновлены Python-пакеты,
+pip/setuptools удалены из итогового runtime. Промежуточный образ имел 4 HIGH-записи: CVE-2026-124747 для busybox,
+busybox-binsh, ssl_client и CVE-2026-119586 для sqlite-libs.
 
-Минимальный фикс BusyBox в Trivy — `1.38.0-r12`, но текущий APKINDEX уже содержит `1.38.0-r13`. Закреплены доступные исправленные версии, а не исчезнувшая минимальная ревизия:
+Минимальный фикс BusyBox в Trivy - `1.38.0-r12`, но текущий APKINDEX уже содержит `1.38.0-r13`. Закреплены доступные
+исправленные версии, а не исчезнувшая минимальная ревизия:
 
 ```json
 {
@@ -604,39 +648,50 @@ Trivy 0.77.0 сканирует только уязвимости с фильт�
 }
 ```
 
-Итоговый результат Trivy по HIGH/CRITICAL: **0**. Пакеты не исключались из сканирования; снижение связано со сменой базового образа, обновлением и удалением лишних runtime-компонентов. Средние и низкие уровни этим фильтром не оценивались.
+Итоговый результат Trivy по HIGH/CRITICAL: **0**. Пакеты не исключались из сканирования; снижение связано со сменой
+базового образа, обновлением и удалением лишних runtime-компонентов. Средние и низкие уровни этим фильтром не
+оценивались.
 
 ---
 
 ## Задание 14: Анализ DAST и сопоставление с lab08
 
-В исходном CI-прогоне ZAP сохранил **9 типов alert и 29 экземпляров**: Medium — 2, Low — 4, Informational — 3; High — 0. В скобках поля riskdesc находится Confidence, а не дополнительная оценка риска.
+В исходном CI-прогоне ZAP сохранил **9 типов alert и 29 экземпляров**: Medium - 2, Low - 4, Informational - 3; High - 0.
+В скобках поля riskdesc находится Confidence, а не дополнительная оценка риска.
 
-| Alert / ID | Risk | CWE | URL / параметр |
-|---|---|---|---|
-| Content Security Policy (CSP) Header Not Set / 10038 | Medium | 693 | `/` (—); `/echo?msg=Hello` (—); `/robots.txt` (—); `/search?username=admin` (—); `/sitemap.xml` (—) |
-| Missing Anti-clickjacking Header / 10020 | Medium | 1021 | `/` (x-frame-options); `/echo?msg=Hello` (x-frame-options); `/login` (x-frame-options); `/profile` (x-frame-options); `/search?username=admin` (x-frame-options) |
-| Cookie No HttpOnly Flag / 10010 | Low | 1004 | `/` (session) |
-| Cookie without SameSite Attribute / 10054 | Low | 1275 | `/` (session) |
-| Server Leaks Version Information via "Server" HTTP Response Header Field / 10036 | Low | 497 | `/` (—); `/echo?msg=Hello` (—); `/robots.txt` (—); `/search?username=admin` (—); `/sitemap.xml` (—) |
-| X-Content-Type-Options Header Missing / 10021 | Low | 693 | `/` (x-content-type-options); `/echo?msg=Hello` (x-content-type-options); `/login` (x-content-type-options); `/profile` (x-content-type-options); `/search?username=admin` (x-content-type-options) |
-| Authentication Request Identified / 10111 | Informational | Не указан | `/login` (username) |
-| Information Disclosure - Sensitive Information in URL / 10024 | Informational | 598 | `/search?username=admin` (username) |
-| Session Management Response Identified / 10112 | Informational | Не указан | `/` (session) |
+| Alert / ID                                                                       | Risk          | CWE       | URL / параметр                                                                                                                                                                                      |
+|----------------------------------------------------------------------------------|---------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Content Security Policy (CSP) Header Not Set / 10038                             | Medium        | 693       | `/` (-); `/echo?msg=Hello` (-); `/robots.txt` (-); `/search?username=admin` (-); `/sitemap.xml` (-)                                                                                                 |
+| Missing Anti-clickjacking Header / 10020                                         | Medium        | 1021      | `/` (x-frame-options); `/echo?msg=Hello` (x-frame-options); `/login` (x-frame-options); `/profile` (x-frame-options); `/search?username=admin` (x-frame-options)                                    |
+| Cookie No HttpOnly Flag / 10010                                                  | Low           | 1004      | `/` (session)                                                                                                                                                                                       |
+| Cookie without SameSite Attribute / 10054                                        | Low           | 1275      | `/` (session)                                                                                                                                                                                       |
+| Server Leaks Version Information via "Server" HTTP Response Header Field / 10036 | Low           | 497       | `/` (-); `/echo?msg=Hello` (-); `/robots.txt` (-); `/search?username=admin` (-); `/sitemap.xml` (-)                                                                                                 |
+| X-Content-Type-Options Header Missing / 10021                                    | Low           | 693       | `/` (x-content-type-options); `/echo?msg=Hello` (x-content-type-options); `/login` (x-content-type-options); `/profile` (x-content-type-options); `/search?username=admin` (x-content-type-options) |
+| Authentication Request Identified / 10111                                        | Informational | Не указан | `/login` (username)                                                                                                                                                                                 |
+| Information Disclosure - Sensitive Information in URL / 10024                    | Informational | 598       | `/search?username=admin` (username)                                                                                                                                                                 |
+| Session Management Response Identified / 10112                                   | Informational | Не указан | `/` (session)                                                                                                                                                                                       |
 
-Как и в lab08, подтверждены отсутствие CSP, anti-clickjacking, nosniff, HttpOnly/SameSite и раскрытие версий. Это создает условия для clickjacking, MIME sniffing, чтения cookie через JavaScript и упрощает разведку. Меры — экранирование вывода, защитные заголовки, корректные сессии и обновление компонентов.
+Как и в lab08, подтверждены отсутствие CSP, anti-clickjacking, nosniff, HttpOnly/SameSite и раскрытие версий. Это
+создает условия для clickjacking, MIME sniffing, чтения cookie через JavaScript и упрощает разведку. Меры -
+экранирование вывода, защитные заголовки, корректные сессии и обновление компонентов.
 
-XSS, SQLi, SSTI, подделка роли и path traversal известны по исходникам и проверкам lab08, но baseline их не эксплуатирует. Он не моделирует права пользователей и не выполняет active rules. PASS Directory Browsing также не доказывает отсутствия открытого листинга. Нулевой High исходного прогона не означает безопасное приложение.
+XSS, SQLi, SSTI, подделка роли и path traversal известны по исходникам и проверкам lab08, но baseline их не
+эксплуатирует. Он не моделирует права пользователей и не выполняет active rules. PASS Directory Browsing также не
+доказывает отсутствия открытого листинга. Нулевой High исходного прогона не означает безопасное приложение.
 
-Information Disclosure - Sensitive Information in URL оценена как контекстное ложное срабатывание на публичном username. Authentication Request Identified и Session Management Response Identified — достоверные информационные наблюдения, не отдельные уязвимости.
+Information Disclosure - Sensitive Information in URL оценена как контекстное ложное срабатывание на публичном username.
+Authentication Request Identified и Session Management Response Identified - достоверные информационные наблюдения, не
+отдельные уязвимости.
 
-После исправлений остаются три информационных типа; Medium/Low отсутствуют. Изменение числа экземпляров относительно lab08 связано с обходом URL и ответами конкретного CI-прогона, поэтому сравниваются прежде всего уникальные типы.
+После исправлений остаются три информационных типа; Medium/Low отсутствуют. Изменение числа экземпляров относительно
+lab08 связано с обходом URL и ответами конкретного CI-прогона, поэтому сравниваются прежде всего уникальные типы.
 
 ---
 
 ## Задание 15: Исправления приложения, Dockerfile и Compose
 
-В `760e44f` исправлены инъекции, авторизация, сессии и заголовки; последующие коммиты обновили оставшиеся системные пакеты.
+В `760e44f` исправлены инъекции, авторизация, сессии и заголовки; последующие коммиты обновили оставшиеся системные
+пакеты.
 
 - `/echo`: фиксированный Jinja-шаблон и autoescape вместо включения ввода в шаблон.
 - `/search` и `/login`: параметризованные SQLite-запросы вместо f-string.
@@ -686,11 +741,17 @@ services:
     restart: "no"
 ```
 
-Gunicorn работает с одним worker: учебная SQLite-БД создается при импорте WSGI и пересоздается при старте. В production такая инициализация данных не подходит. Учебные аккаунты `admin/admin123` и `user/user123` сохранены только для локального стенда. Непривилегированный процесс пишет БД и рабочие файлы в ограниченный tmpfs. Остальная файловая система контейнера доступна только для чтения.
+Gunicorn работает с одним worker: учебная SQLite-БД создается при импорте WSGI и пересоздается при старте. В production
+такая инициализация данных не подходит. Учебные аккаунты `admin/admin123` и `user/user123` сохранены только для
+локального стенда. Непривилегированный процесс пишет БД и рабочие файлы в ограниченный tmpfs. Остальная файловая система
+контейнера доступна только для чтения.
 
-Подписанная Flask-сессия не зашифрована; секреты в нее не помещаются. Ключ получается из APP_SECRET_KEY или генерируется случайно при запуске, срок сессии — 30 минут. HTTP-стенд использует HttpOnly/SameSite=Lax; Secure/HSTS включаются через APP_HTTPS=1 только при HTTPS. TLS в лабораторной не разворачивался.
+Подписанная Flask-сессия не зашифрована; секреты в нее не помещаются. Ключ получается из APP_SECRET_KEY или генерируется
+случайно при запуске, срок сессии - 30 минут. HTTP-стенд использует HttpOnly/SameSite=Lax; Secure/HSTS включаются через
+APP_HTTPS=1 только при HTTPS. TLS в лабораторной не разворачивался.
 
-Выполнены 13 проверок: 10 проверок поведения приложения, включая SQLi с валидным CSRF, поддельные cookies, роли, XSS/SSTI, файлы и арифметику; 3 проверки безопасности и корректности агрегации. Сохраненный локальный вывод:
+Выполнены 13 проверок: 10 проверок поведения приложения, включая SQLi с валидным CSRF, поддельные cookies, роли,
+XSS/SSTI, файлы и арифметику; 3 проверки безопасности и корректности агрегации. Сохраненный локальный вывод:
 
 ```text
 test_absent_reports_are_missing (test_merge_reports.ReportTests.test_absent_reports_are_missing) ... ok
@@ -713,13 +774,17 @@ Ran 13 tests in 0.860s
 OK
 ```
 
-Эти проверки повторяются в job SAST в отдельном Python 3.11 venv. Локально они выполнены на первой исправленной сборке Debian; итоговая Alpine-сборка, запуск Gunicorn и DAST проверены на GitHub. Локальная загрузка Alpine зависла и была остановлена, этот запуск не выдается за успешную локальную проверку итогового образа.
+Эти проверки повторяются в job SAST в отдельном Python 3.11 venv. Локально они выполнены на первой исправленной сборке
+Debian; итоговая Alpine-сборка, запуск Gunicorn и DAST проверены на GitHub. Локальная загрузка Alpine зависла и была
+остановлена, этот запуск не выдается за успешную локальную проверку итогового образа.
 
 ---
 
 ## Задание 16: Проверка реальной блокировки quality gates
 
-Для проверки отказа создана отдельная ветка `quality-gates` от уязвимого состояния `ed90295`, коммит `375abc0`. Исправленный `develop` не откатывался. В этой ветке Trivy по умолчанию возвращает 1 при HIGH/CRITICAL, а ZAP имеет fail_action: true:
+Для проверки отказа создана отдельная ветка `quality-gates` от уязвимого состояния `ed90295`, коммит `375abc0`.
+Исправленный `develop` не откатывался. В этой ветке Trivy по умолчанию возвращает 1 при HIGH/CRITICAL, а ZAP имеет
+fail_action: true:
 
 ```yaml
 # Без isolate_dast применяется строгий порог Trivy.
@@ -729,7 +794,8 @@ exit-code: ${{ inputs.isolate_dast && '0' || '1' }}
 fail_action: true
 ```
 
-**Порог Trivy, запуск 50237508307:** шаг Trivy завершился с кодом 1; job сборки failed, DAST skipped. Сводный отчет собран, отсутствие DAST явно обозначено MISSING.
+**Порог Trivy, запуск 50237508307:** шаг Trivy завершился с кодом 1; job сборки failed, DAST skipped. Сводный отчет
+собран, отсутствие DAST явно обозначено MISSING.
 
 ```text
 exit-code: 1
@@ -742,16 +808,17 @@ Process completed with exit code 1.
   "commit": "375abc0",
   "conclusion": "failure",
   "jobs": {
-    "SAST — Semgrep + Checkov": "success",
-    "SCA — Dependency-Check": "success",
+    "SAST - Semgrep + Checkov": "success",
+    "SCA - Dependency-Check": "success",
     "Build + Trivy Image Scan": "failure",
     "Unified Report": "success",
-    "DAST — OWASP ZAP": "skipped"
+    "DAST - OWASP ZAP": "skipped"
   }
 }
 ```
 
-**Порог ZAP, запуск 50237551828:** выполнен workflow_dispatch с isolate_dast=true. Trivy остался в аудите для изолированной проверки следующего порога; ZAP действительно просканировал уязвимый сервис и завершился кодом 1.
+**Порог ZAP, запуск 50237551828:** выполнен workflow_dispatch с isolate_dast=true. Trivy остался в аудите для
+изолированной проверки следующего порога; ZAP действительно просканировал уязвимый сервис и завершился кодом 1.
 
 ```text
 FAIL-NEW: 3  FAIL-INPROG: 0  WARN-NEW: 3  WARN-INPROG: 0  INFO: 0  IGNORE: 3  PASS: 53
@@ -764,24 +831,27 @@ The process '/usr/bin/docker' failed with exit code 1
   "commit": "375abc0",
   "conclusion": "failure",
   "jobs": {
-    "SCA — Dependency-Check": "success",
-    "SAST — Semgrep + Checkov": "success",
+    "SCA - Dependency-Check": "success",
+    "SAST - Semgrep + Checkov": "success",
     "Build + Trivy Image Scan": "success",
-    "DAST — OWASP ZAP": "failure",
+    "DAST - OWASP ZAP": "failure",
     "Unified Report": "success"
   }
 }
 ```
 
-Оба отказа вызваны находками сканеров; это не ошибки установки или недоступный порт. FAIL-правила ZAP здесь являются политикой конфигурации и не означают встроенный риск High. Отчеты доступны и при failed job.
+Оба отказа вызваны находками сканеров; это не ошибки установки или недоступный порт. FAIL-правила ZAP здесь являются
+политикой конфигурации и не означают встроенный риск High. Отчеты доступны и при failed job.
 
-Quality gate останавливает зависимые jobs и делает check красным. Запрет слияния требует отдельного правила защиты ветки с обязательным check; branch protection в этой лабораторной не настраивался.
+Quality gate останавливает зависимые jobs и делает check красным. Запрет слияния требует отдельного правила защиты ветки
+с обязательным check; branch protection в этой лабораторной не настраивался.
 
 ---
 
 ## Задание 17: Финальный прогон в режиме аудита и единый отчет
 
-В `develop` используются `exit-code: '0'` для Trivy и `fail_action: false` для ZAP. Строгие пороги сохранены отдельно в учебной ветке. Финальный полный workflow на исправленном коде завершился успешно:
+В `develop` используются `exit-code: '0'` для Trivy и `fail_action: false` для ZAP. Строгие пороги сохранены отдельно в
+учебной ветке. Финальный полный workflow на исправленном коде завершился успешно:
 
 ```json
 {
@@ -789,10 +859,10 @@ Quality gate останавливает зависимые jobs и делает 
   "commit": "16dba59",
   "conclusion": "success",
   "jobs": {
-    "SAST — Semgrep + Checkov": "success",
-    "SCA — Dependency-Check": "success",
+    "SAST - Semgrep + Checkov": "success",
+    "SCA - Dependency-Check": "success",
     "Build + Trivy Image Scan": "success",
-    "DAST — OWASP ZAP": "success",
+    "DAST - OWASP ZAP": "success",
     "Unified Report": "success"
   }
 }
@@ -800,18 +870,19 @@ Quality gate останавливает зависимые jobs и делает 
 
 Сравнение реальных отчетов:
 
-| Показатель | До | Промежуточный | После |
-|---|---:|---:|---:|
-| Semgrep | 3 | 0 | 0 |
-| Checkov failed | 2 | 0 | 0 |
-| CVE Dependency-Check | 11 | 0 | 0 |
-| Trivy HIGH/CRITICAL | 70 | 4 | 0 |
-| ZAP High (типы) | 0 | 0 | 0 |
-| ZAP Medium (типы) | 2 | 0 | 0 |
-| ZAP Low (типы) | 4 | 0 | 0 |
-| ZAP Informational (типы) | 3 | 2 | 3 |
+| Показатель               | До | Промежуточный | После |
+|--------------------------|---:|--------------:|------:|
+| Semgrep                  |  3 |             0 |     0 |
+| Checkov failed           |  2 |             0 |     0 |
+| CVE Dependency-Check     | 11 |             0 |     0 |
+| Trivy HIGH/CRITICAL      | 70 |             4 |     0 |
+| ZAP High (типы)          |  0 |             0 |     0 |
+| ZAP Medium (типы)        |  2 |             0 |     0 |
+| ZAP Low (типы)           |  4 |             0 |     0 |
+| ZAP Informational (типы) |  3 |             2 |     3 |
 
-Числа считают разные сущности: срабатывания Semgrep, провалы политик Checkov, записи CVE Dependency-Check, пары пакет/CVE Trivy и уникальные типы ZAP. Складывать их как уникальные уязвимости нельзя.
+Числа считают разные сущности: срабатывания Semgrep, провалы политик Checkov, записи CVE Dependency-Check, пары
+пакет/CVE Trivy и уникальные типы ZAP. Складывать их как уникальные уязвимости нельзя.
 
 Артефакт unified-report скачан, HTML и JSON прочитаны. Все пять источников присутствуют:
 
@@ -850,127 +921,103 @@ gh run download 50238484910 --repo Valentin-Igrevsky/bashlab09 --name unified-re
 python3 pipeline/merge_reports.py --input evidence/after --output /tmp/lab09-unified-check.html
 ```
 
-Три оставшихся alert ZAP информационные и сохранены в JSON даже при IGNORE в политике. Итоговая нулевая выборка Trivy относится к HIGH/CRITICAL; это не оценка всех уровней риска. Локальный стенд остановлен, контейнер/сеть лабораторной удалены; глобальная очистка Docker не выполнялась.
-
----
-
-## Задание 18: Коммиты и отправка изменений
-
-Работа выполнялась подписанными коммитами и отправлялась в удаленный репозиторий по этапам. Основная история на момент финального прогона:
-
-```text
-a7d87db feat(lab09): add reproducible DevSecOps pipeline skeleton
-ed90295 fix(ci): invoke the installed Dependency-Check shell launcher
-760e44f fix(lab09): remediate injections, authorization, dependencies and container
-368eeb1 fix(lab09): patch remaining BusyBox and SQLite image vulnerabilities
-16dba59 fix(build): pin the patch versions available in Alpine repositories
-```
-
-Коммит проверки порогов `375abc0` находится в отдельной ветке `quality-gates`. Диагностические прогоны с неверным именем CLI и недоступной минимальной ревизией APK сохранены отдельно и не используются как доказательство отказа security gate. Их ошибки устранены; выводы сравнения основаны на завершенных полных прогонах.
-
-Исходный полный прогон — `50236856075`, промежуточный — `50237626523`, итоговый — `50238484910`. Изменения только отчета, README и evidence не запускают повторные сканирования благодаря paths-ignore; тестируемый код финального прогона соответствует основным файлам приложения и pipeline в репозитории.
-
----
-
-## Задание 19: Подготовка и публикация отчета в Gist
-
-Подготовлен `report-lab09.md` по оформлению lab08: таблица в начале, разделы по заданиям, результаты из файлов в блоках кода, ссылки собраны в одной таблице в конце. Изображения не используются.
-
-Отчет опубликован в GitHub Gist. Для версии Gist относительные ссылки на файлы заменены абсолютными ссылками на ветку develop. Адрес публикации приведен в сводной таблице.
+Три оставшихся alert ZAP информационные и сохранены в JSON даже при IGNORE в политике. Итоговая нулевая выборка Trivy
+относится к HIGH/CRITICAL; это не оценка всех уровней риска. Локальный стенд остановлен, контейнер/сеть лабораторной
+удалены; глобальная очистка Docker не выполнялась.
 
 ---
 
 # Сводная таблица файлов
 
-| До исправлений / общий файл | После исправлений | Содержимое |
-|---|---|---|
-| [evidence/before/dast/zap-report.html](evidence/before/dast/zap-report.html) | [evidence/after/dast/zap-report.html](evidence/after/dast/zap-report.html) | ZAP HTML |
-| [evidence/before/dast/zap-report.json](evidence/before/dast/zap-report.json) | [evidence/after/dast/zap-report.json](evidence/after/dast/zap-report.json) | ZAP JSON |
-| [evidence/before/run.json](evidence/before/run.json) | [evidence/after/run.json](evidence/after/run.json) | Данные запуска |
-| [evidence/before/sast/checkov-report.json](evidence/before/sast/checkov-report.json) | [evidence/after/sast/checkov-report.json](evidence/after/sast/checkov-report.json) | Checkov JSON |
-| [evidence/before/sast/semgrep-report.json](evidence/before/sast/semgrep-report.json) | [evidence/after/sast/semgrep-report.json](evidence/after/sast/semgrep-report.json) | Semgrep JSON |
-| [evidence/before/sca/dependency-check-report.html](evidence/before/sca/dependency-check-report.html) | [evidence/after/sca/dependency-check-report.html](evidence/after/sca/dependency-check-report.html) | SCA HTML |
-| [evidence/before/sca/dependency-check-report.json](evidence/before/sca/dependency-check-report.json) | [evidence/after/sca/dependency-check-report.json](evidence/after/sca/dependency-check-report.json) | SCA JSON |
-| [evidence/before/sca/exit-code.txt](evidence/before/sca/exit-code.txt) | [evidence/after/sca/exit-code.txt](evidence/after/sca/exit-code.txt) | Код возврата |
-| [evidence/before/sca/scan.log](evidence/before/sca/scan.log) | [evidence/after/sca/scan.log](evidence/after/sca/scan.log) | Журнал сканера |
-| [evidence/before/trivy/trivy-report.json](evidence/before/trivy/trivy-report.json) | [evidence/after/trivy/trivy-report.json](evidence/after/trivy/trivy-report.json) | Trivy JSON |
-| [evidence/before/unified/unified-report.html](evidence/before/unified/unified-report.html) | [evidence/after/unified/unified-report.html](evidence/after/unified/unified-report.html) | Сводный HTML |
-| [evidence/before/unified/unified-report.json](evidence/before/unified/unified-report.json) | [evidence/after/unified/unified-report.json](evidence/after/unified/unified-report.json) | Сводный JSON |
-| [evidence/alpine-patches.json](evidence/alpine-patches.json) | — | Версии APK |
-| [evidence/diagnostics/apk-pins-failed.log](evidence/diagnostics/apk-pins-failed.log) | — | Ошибка APK |
-| [evidence/diagnostics/apk-pins-run.json](evidence/diagnostics/apk-pins-run.json) | — | Диагностика APK |
-| [evidence/diagnostics/cli-launcher-failed.log](evidence/diagnostics/cli-launcher-failed.log) | — | Ошибка CLI |
-| [evidence/diagnostics/cli-launcher-run.json](evidence/diagnostics/cli-launcher-run.json) | — | Диагностика CLI |
-| [evidence/gates/trivy-failed.log](evidence/gates/trivy-failed.log) | — | Отказ Trivy |
-| [evidence/gates/trivy-run.json](evidence/gates/trivy-run.json) | — | Trivy gate |
-| [evidence/gates/trivy-unified/unified-report.html](evidence/gates/trivy-unified/unified-report.html) | — | Сводный HTML |
-| [evidence/gates/trivy-unified/unified-report.json](evidence/gates/trivy-unified/unified-report.json) | — | Сводный JSON |
-| [evidence/gates/zap-failed.log](evidence/gates/zap-failed.log) | — | Отказ ZAP |
-| [evidence/gates/zap-run.json](evidence/gates/zap-run.json) | — | ZAP gate |
-| [evidence/gates/zap-unified/unified-report.html](evidence/gates/zap-unified/unified-report.html) | — | Сводный HTML |
-| [evidence/gates/zap-unified/unified-report.json](evidence/gates/zap-unified/unified-report.json) | — | Сводный JSON |
-| [evidence/gist.json](evidence/gist.json) | — | Публикация Gist |
-| [evidence/image-layers.json](evidence/image-layers.json) | — | Слои образа |
-| [evidence/intermediate/dast/zap-report.html](evidence/intermediate/dast/zap-report.html) | — | Промежуточный: ZAP HTML |
-| [evidence/intermediate/dast/zap-report.json](evidence/intermediate/dast/zap-report.json) | — | Промежуточный: ZAP JSON |
-| [evidence/intermediate/run.json](evidence/intermediate/run.json) | — | Промежуточный: Данные запуска |
-| [evidence/intermediate/sast/checkov-report.json](evidence/intermediate/sast/checkov-report.json) | — | Промежуточный: Checkov JSON |
-| [evidence/intermediate/sast/semgrep-report.json](evidence/intermediate/sast/semgrep-report.json) | — | Промежуточный: Semgrep JSON |
-| [evidence/intermediate/sca/dependency-check-report.html](evidence/intermediate/sca/dependency-check-report.html) | — | Промежуточный: SCA HTML |
-| [evidence/intermediate/sca/dependency-check-report.json](evidence/intermediate/sca/dependency-check-report.json) | — | Промежуточный: SCA JSON |
-| [evidence/intermediate/sca/exit-code.txt](evidence/intermediate/sca/exit-code.txt) | — | Промежуточный: Код возврата |
-| [evidence/intermediate/sca/scan.log](evidence/intermediate/sca/scan.log) | — | Промежуточный: Журнал сканера |
-| [evidence/intermediate/trivy/trivy-report.json](evidence/intermediate/trivy/trivy-report.json) | — | Промежуточный: Trivy JSON |
-| [evidence/intermediate/unified/unified-report.html](evidence/intermediate/unified/unified-report.html) | — | Промежуточный: Сводный HTML |
-| [evidence/intermediate/unified/unified-report.json](evidence/intermediate/unified/unified-report.json) | — | Промежуточный: Сводный JSON |
-| [evidence/local/cleanup.txt](evidence/local/cleanup.txt) | — | Локально: Очистка |
-| [evidence/local/dast-after/exit-code.txt](evidence/local/dast-after/exit-code.txt) | — | Локально: Код возврата |
-| [evidence/local/dast-after/scan.log](evidence/local/dast-after/scan.log) | — | Локально: Журнал сканера |
-| [evidence/local/dast-after/zap-report.html](evidence/local/dast-after/zap-report.html) | — | Локально: ZAP HTML |
-| [evidence/local/dast-after/zap-report.json](evidence/local/dast-after/zap-report.json) | — | Локально: ZAP JSON |
-| [evidence/local/dast-after/zap-report.xml](evidence/local/dast-after/zap-report.xml) | — | Локально: ZAP XML |
-| [evidence/local/dast-before/exit-code.txt](evidence/local/dast-before/exit-code.txt) | — | Локально: Код возврата |
-| [evidence/local/dast-before/scan.log](evidence/local/dast-before/scan.log) | — | Локально: Журнал сканера |
-| [evidence/local/dast-before/zap-report.html](evidence/local/dast-before/zap-report.html) | — | Локально: ZAP HTML |
-| [evidence/local/dast-before/zap-report.json](evidence/local/dast-before/zap-report.json) | — | Локально: ZAP JSON |
-| [evidence/local/dast-before/zap-report.xml](evidence/local/dast-before/zap-report.xml) | — | Локально: ZAP XML |
-| [evidence/local/index-after.http](evidence/local/index-after.http) | — | Локально: HTTP после |
-| [evidence/local/index-before.http](evidence/local/index-before.http) | — | Локально: HTTP до |
-| [evidence/local/sca-after/dependency-check-report.html](evidence/local/sca-after/dependency-check-report.html) | — | Локально: SCA HTML |
-| [evidence/local/sca-after/dependency-check-report.json](evidence/local/sca-after/dependency-check-report.json) | — | Локально: SCA JSON |
-| [evidence/local/sca-after/exit-code.txt](evidence/local/sca-after/exit-code.txt) | — | Локально: Код возврата |
-| [evidence/local/sca-after/scan.log](evidence/local/sca-after/scan.log) | — | Локально: Журнал сканера |
-| [evidence/local/sca-before/dependency-check-report.html](evidence/local/sca-before/dependency-check-report.html) | — | Локально: SCA HTML |
-| [evidence/local/sca-before/dependency-check-report.json](evidence/local/sca-before/dependency-check-report.json) | — | Локально: SCA JSON |
-| [evidence/local/sca-before/exit-code.txt](evidence/local/sca-before/exit-code.txt) | — | Локально: Код возврата |
-| [evidence/local/sca-before/scan.log](evidence/local/sca-before/scan.log) | — | Локально: Журнал сканера |
-| [evidence/local/tests-after.txt](evidence/local/tests-after.txt) | — | Локально: 13 тестов |
-| [evidence/nvd-seed.json](evidence/nvd-seed.json) | — | Снимок NVD |
-| [evidence/summary.json](evidence/summary.json) | — | Счетчики |
-| [.github/workflows/devsecops.yml](.github/workflows/devsecops.yml) | — | Workflow |
-| [app/app.py](app/app.py) | — | Приложение |
-| [app/Dockerfile](app/Dockerfile) | — | Dockerfile |
-| [app/requirements.txt](app/requirements.txt) | — | Python-зависимости |
-| [app/wsgi.py](app/wsgi.py) | — | WSGI |
-| [docker-compose.yml](docker-compose.yml) | — | Compose |
-| [pipeline/sast/semgrep-rules.yml](pipeline/sast/semgrep-rules.yml) | — | Правила Semgrep |
-| [pipeline/sast/checkov-config.yaml](pipeline/sast/checkov-config.yaml) | — | Checkov |
-| [pipeline/sca/dependency-check.sh](pipeline/sca/dependency-check.sh) | — | SCA CLI |
-| [pipeline/sca/hints.xml](pipeline/sca/hints.xml) | — | CPE hints |
-| [pipeline/dast/zap_scan.sh](pipeline/dast/zap_scan.sh) | — | ZAP CLI |
-| [pipeline/dast/zap-baseline.conf](pipeline/dast/zap-baseline.conf) | — | Пороги ZAP |
-| [pipeline/merge_reports.py](pipeline/merge_reports.py) | — | Агрегация |
-| [tests/test_security.py](tests/test_security.py) | — | Проверки приложения |
-| [tests/test_merge_reports.py](tests/test_merge_reports.py) | — | Проверки HTML |
-| [ASSIGNMENT.md](ASSIGNMENT.md) | — | Задание |
-| [Run 50236856075](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50236856075) | — | Исходный workflow |
-| [Run 50237626523](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50237626523) | — | Промежуточный workflow |
-| [Run 50238484910](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50238484910) | — | Итоговый workflow |
-| [Run 50237508307](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50237508307) | — | Trivy gate |
-| [Run 50237551828](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50237551828) | — | ZAP gate |
-| [Снимок NVD](https://github.com/Valentin-Igrevsky/bashlab09/releases/tag/nvd-seed-20261217) | — | Архив базы |
-| [Dependency-Check hints](https://dependency-check.github.io/DependencyCheck/general/hints.html) | — | CPE-сопоставления |
-| [Pip analyzer](https://dependency-check.github.io/DependencyCheck/analyzers/pip.html) | — | Покрытие SCA |
-| [Trivy vulnerability scan](https://www.trivy.dev/docs/dev/guide/scanner/vulnerability/) | — | Покрытие Trivy |
-| [APKINDEX](https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz) | — | Версии Alpine |
-| [GitHub Gist](https://gist.github.com/Valentin-Igrevsky/4192a5fceecb1947b62c69d4964498e2) | — | Опубликованный отчет |
+| До исправлений / общий файл                                                                                      | После исправлений                                                                                  | Содержимое                    |
+|------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|-------------------------------|
+| [evidence/before/dast/zap-report.html](evidence/before/dast/zap-report.html)                                     | [evidence/after/dast/zap-report.html](evidence/after/dast/zap-report.html)                         | ZAP HTML                      |
+| [evidence/before/dast/zap-report.json](evidence/before/dast/zap-report.json)                                     | [evidence/after/dast/zap-report.json](evidence/after/dast/zap-report.json)                         | ZAP JSON                      |
+| [evidence/before/run.json](evidence/before/run.json)                                                             | [evidence/after/run.json](evidence/after/run.json)                                                 | Данные запуска                |
+| [evidence/before/sast/checkov-report.json](evidence/before/sast/checkov-report.json)                             | [evidence/after/sast/checkov-report.json](evidence/after/sast/checkov-report.json)                 | Checkov JSON                  |
+| [evidence/before/sast/semgrep-report.json](evidence/before/sast/semgrep-report.json)                             | [evidence/after/sast/semgrep-report.json](evidence/after/sast/semgrep-report.json)                 | Semgrep JSON                  |
+| [evidence/before/sca/dependency-check-report.html](evidence/before/sca/dependency-check-report.html)             | [evidence/after/sca/dependency-check-report.html](evidence/after/sca/dependency-check-report.html) | SCA HTML                      |
+| [evidence/before/sca/dependency-check-report.json](evidence/before/sca/dependency-check-report.json)             | [evidence/after/sca/dependency-check-report.json](evidence/after/sca/dependency-check-report.json) | SCA JSON                      |
+| [evidence/before/sca/exit-code.txt](evidence/before/sca/exit-code.txt)                                           | [evidence/after/sca/exit-code.txt](evidence/after/sca/exit-code.txt)                               | Код возврата                  |
+| [evidence/before/sca/scan.log](evidence/before/sca/scan.log)                                                     | [evidence/after/sca/scan.log](evidence/after/sca/scan.log)                                         | Журнал сканера                |
+| [evidence/before/trivy/trivy-report.json](evidence/before/trivy/trivy-report.json)                               | [evidence/after/trivy/trivy-report.json](evidence/after/trivy/trivy-report.json)                   | Trivy JSON                    |
+| [evidence/before/unified/unified-report.html](evidence/before/unified/unified-report.html)                       | [evidence/after/unified/unified-report.html](evidence/after/unified/unified-report.html)           | Сводный HTML                  |
+| [evidence/before/unified/unified-report.json](evidence/before/unified/unified-report.json)                       | [evidence/after/unified/unified-report.json](evidence/after/unified/unified-report.json)           | Сводный JSON                  |
+| [evidence/alpine-patches.json](evidence/alpine-patches.json)                                                     | -                                                                                                  | Версии APK                    |
+| [evidence/diagnostics/apk-pins-failed.log](evidence/diagnostics/apk-pins-failed.log)                             | -                                                                                                  | Ошибка APK                    |
+| [evidence/diagnostics/apk-pins-run.json](evidence/diagnostics/apk-pins-run.json)                                 | -                                                                                                  | Диагностика APK               |
+| [evidence/diagnostics/cli-launcher-failed.log](evidence/diagnostics/cli-launcher-failed.log)                     | -                                                                                                  | Ошибка CLI                    |
+| [evidence/diagnostics/cli-launcher-run.json](evidence/diagnostics/cli-launcher-run.json)                         | -                                                                                                  | Диагностика CLI               |
+| [evidence/gates/trivy-failed.log](evidence/gates/trivy-failed.log)                                               | -                                                                                                  | Отказ Trivy                   |
+| [evidence/gates/trivy-run.json](evidence/gates/trivy-run.json)                                                   | -                                                                                                  | Trivy gate                    |
+| [evidence/gates/trivy-unified/unified-report.html](evidence/gates/trivy-unified/unified-report.html)             | -                                                                                                  | Сводный HTML                  |
+| [evidence/gates/trivy-unified/unified-report.json](evidence/gates/trivy-unified/unified-report.json)             | -                                                                                                  | Сводный JSON                  |
+| [evidence/gates/zap-failed.log](evidence/gates/zap-failed.log)                                                   | -                                                                                                  | Отказ ZAP                     |
+| [evidence/gates/zap-run.json](evidence/gates/zap-run.json)                                                       | -                                                                                                  | ZAP gate                      |
+| [evidence/gates/zap-unified/unified-report.html](evidence/gates/zap-unified/unified-report.html)                 | -                                                                                                  | Сводный HTML                  |
+| [evidence/gates/zap-unified/unified-report.json](evidence/gates/zap-unified/unified-report.json)                 | -                                                                                                  | Сводный JSON                  |
+| [evidence/gist.json](evidence/gist.json)                                                                         | -                                                                                                  | Публикация Gist               |
+| [evidence/image-layers.json](evidence/image-layers.json)                                                         | -                                                                                                  | Слои образа                   |
+| [evidence/intermediate/dast/zap-report.html](evidence/intermediate/dast/zap-report.html)                         | -                                                                                                  | Промежуточный: ZAP HTML       |
+| [evidence/intermediate/dast/zap-report.json](evidence/intermediate/dast/zap-report.json)                         | -                                                                                                  | Промежуточный: ZAP JSON       |
+| [evidence/intermediate/run.json](evidence/intermediate/run.json)                                                 | -                                                                                                  | Промежуточный: Данные запуска |
+| [evidence/intermediate/sast/checkov-report.json](evidence/intermediate/sast/checkov-report.json)                 | -                                                                                                  | Промежуточный: Checkov JSON   |
+| [evidence/intermediate/sast/semgrep-report.json](evidence/intermediate/sast/semgrep-report.json)                 | -                                                                                                  | Промежуточный: Semgrep JSON   |
+| [evidence/intermediate/sca/dependency-check-report.html](evidence/intermediate/sca/dependency-check-report.html) | -                                                                                                  | Промежуточный: SCA HTML       |
+| [evidence/intermediate/sca/dependency-check-report.json](evidence/intermediate/sca/dependency-check-report.json) | -                                                                                                  | Промежуточный: SCA JSON       |
+| [evidence/intermediate/sca/exit-code.txt](evidence/intermediate/sca/exit-code.txt)                               | -                                                                                                  | Промежуточный: Код возврата   |
+| [evidence/intermediate/sca/scan.log](evidence/intermediate/sca/scan.log)                                         | -                                                                                                  | Промежуточный: Журнал сканера |
+| [evidence/intermediate/trivy/trivy-report.json](evidence/intermediate/trivy/trivy-report.json)                   | -                                                                                                  | Промежуточный: Trivy JSON     |
+| [evidence/intermediate/unified/unified-report.html](evidence/intermediate/unified/unified-report.html)           | -                                                                                                  | Промежуточный: Сводный HTML   |
+| [evidence/intermediate/unified/unified-report.json](evidence/intermediate/unified/unified-report.json)           | -                                                                                                  | Промежуточный: Сводный JSON   |
+| [evidence/local/cleanup.txt](evidence/local/cleanup.txt)                                                         | -                                                                                                  | Локально: Очистка             |
+| [evidence/local/dast-after/exit-code.txt](evidence/local/dast-after/exit-code.txt)                               | -                                                                                                  | Локально: Код возврата        |
+| [evidence/local/dast-after/scan.log](evidence/local/dast-after/scan.log)                                         | -                                                                                                  | Локально: Журнал сканера      |
+| [evidence/local/dast-after/zap-report.html](evidence/local/dast-after/zap-report.html)                           | -                                                                                                  | Локально: ZAP HTML            |
+| [evidence/local/dast-after/zap-report.json](evidence/local/dast-after/zap-report.json)                           | -                                                                                                  | Локально: ZAP JSON            |
+| [evidence/local/dast-after/zap-report.xml](evidence/local/dast-after/zap-report.xml)                             | -                                                                                                  | Локально: ZAP XML             |
+| [evidence/local/dast-before/exit-code.txt](evidence/local/dast-before/exit-code.txt)                             | -                                                                                                  | Локально: Код возврата        |
+| [evidence/local/dast-before/scan.log](evidence/local/dast-before/scan.log)                                       | -                                                                                                  | Локально: Журнал сканера      |
+| [evidence/local/dast-before/zap-report.html](evidence/local/dast-before/zap-report.html)                         | -                                                                                                  | Локально: ZAP HTML            |
+| [evidence/local/dast-before/zap-report.json](evidence/local/dast-before/zap-report.json)                         | -                                                                                                  | Локально: ZAP JSON            |
+| [evidence/local/dast-before/zap-report.xml](evidence/local/dast-before/zap-report.xml)                           | -                                                                                                  | Локально: ZAP XML             |
+| [evidence/local/index-after.http](evidence/local/index-after.http)                                               | -                                                                                                  | Локально: HTTP после          |
+| [evidence/local/index-before.http](evidence/local/index-before.http)                                             | -                                                                                                  | Локально: HTTP до             |
+| [evidence/local/sca-after/dependency-check-report.html](evidence/local/sca-after/dependency-check-report.html)   | -                                                                                                  | Локально: SCA HTML            |
+| [evidence/local/sca-after/dependency-check-report.json](evidence/local/sca-after/dependency-check-report.json)   | -                                                                                                  | Локально: SCA JSON            |
+| [evidence/local/sca-after/exit-code.txt](evidence/local/sca-after/exit-code.txt)                                 | -                                                                                                  | Локально: Код возврата        |
+| [evidence/local/sca-after/scan.log](evidence/local/sca-after/scan.log)                                           | -                                                                                                  | Локально: Журнал сканера      |
+| [evidence/local/sca-before/dependency-check-report.html](evidence/local/sca-before/dependency-check-report.html) | -                                                                                                  | Локально: SCA HTML            |
+| [evidence/local/sca-before/dependency-check-report.json](evidence/local/sca-before/dependency-check-report.json) | -                                                                                                  | Локально: SCA JSON            |
+| [evidence/local/sca-before/exit-code.txt](evidence/local/sca-before/exit-code.txt)                               | -                                                                                                  | Локально: Код возврата        |
+| [evidence/local/sca-before/scan.log](evidence/local/sca-before/scan.log)                                         | -                                                                                                  | Локально: Журнал сканера      |
+| [evidence/local/tests-after.txt](evidence/local/tests-after.txt)                                                 | -                                                                                                  | Локально: 13 тестов           |
+| [evidence/nvd-seed.json](evidence/nvd-seed.json)                                                                 | -                                                                                                  | Снимок NVD                    |
+| [evidence/summary.json](evidence/summary.json)                                                                   | -                                                                                                  | Счетчики                      |
+| [.github/workflows/devsecops.yml](.github/workflows/devsecops.yml)                                               | -                                                                                                  | Workflow                      |
+| [app/app.py](app/app.py)                                                                                         | -                                                                                                  | Приложение                    |
+| [app/Dockerfile](app/Dockerfile)                                                                                 | -                                                                                                  | Dockerfile                    |
+| [app/requirements.txt](app/requirements.txt)                                                                     | -                                                                                                  | Python-зависимости            |
+| [app/wsgi.py](app/wsgi.py)                                                                                       | -                                                                                                  | WSGI                          |
+| [docker-compose.yml](docker-compose.yml)                                                                         | -                                                                                                  | Compose                       |
+| [pipeline/sast/semgrep-rules.yml](pipeline/sast/semgrep-rules.yml)                                               | -                                                                                                  | Правила Semgrep               |
+| [pipeline/sast/checkov-config.yaml](pipeline/sast/checkov-config.yaml)                                           | -                                                                                                  | Checkov                       |
+| [pipeline/sca/dependency-check.sh](pipeline/sca/dependency-check.sh)                                             | -                                                                                                  | SCA CLI                       |
+| [pipeline/sca/hints.xml](pipeline/sca/hints.xml)                                                                 | -                                                                                                  | CPE hints                     |
+| [pipeline/dast/zap_scan.sh](pipeline/dast/zap_scan.sh)                                                           | -                                                                                                  | ZAP CLI                       |
+| [pipeline/dast/zap-baseline.conf](pipeline/dast/zap-baseline.conf)                                               | -                                                                                                  | Пороги ZAP                    |
+| [pipeline/merge_reports.py](pipeline/merge_reports.py)                                                           | -                                                                                                  | Агрегация                     |
+| [tests/test_security.py](tests/test_security.py)                                                                 | -                                                                                                  | Проверки приложения           |
+| [tests/test_merge_reports.py](tests/test_merge_reports.py)                                                       | -                                                                                                  | Проверки HTML                 |
+| [ASSIGNMENT.md](ASSIGNMENT.md)                                                                                   | -                                                                                                  | Задание                       |
+| [Run 50236856075](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50236856075)                       | -                                                                                                  | Исходный workflow             |
+| [Run 50237626523](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50237626523)                       | -                                                                                                  | Промежуточный workflow        |
+| [Run 50238484910](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50238484910)                       | -                                                                                                  | Итоговый workflow             |
+| [Run 50237508307](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50237508307)                       | -                                                                                                  | Trivy gate                    |
+| [Run 50237551828](https://github.com/Valentin-Igrevsky/bashlab09/actions/runs/50237551828)                       | -                                                                                                  | ZAP gate                      |
+| [Снимок NVD](https://github.com/Valentin-Igrevsky/bashlab09/releases/tag/nvd-seed-20261217)                      | -                                                                                                  | Архив базы                    |
+| [Dependency-Check hints](https://dependency-check.github.io/DependencyCheck/general/hints.html)                  | -                                                                                                  | CPE-сопоставления             |
+| [Pip analyzer](https://dependency-check.github.io/DependencyCheck/analyzers/pip.html)                            | -                                                                                                  | Покрытие SCA                  |
+| [Trivy vulnerability scan](https://www.trivy.dev/docs/dev/guide/scanner/vulnerability/)                          | -                                                                                                  | Покрытие Trivy                |
+| [APKINDEX](https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz)                              | -                                                                                                  | Версии Alpine                 |
+| [GitHub Gist](https://gist.github.com/Valentin-Igrevsky/4192a5fceecb1947b62c69d4964498e2)                        | -                                                                                                  | Опубликованный отчет          |
