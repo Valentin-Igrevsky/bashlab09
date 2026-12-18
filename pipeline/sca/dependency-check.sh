@@ -19,6 +19,6 @@ set +e
 status=${PIPESTATUS[0]}
 set -e
 printf '%s\n' "$status" > "$OUT_DIR/exit-code.txt"
-test -s "$OUT_DIR/dependency-check-report.json" || exit "${status:-3}"
+test -s "$OUT_DIR/dependency-check-report.json" || exit 3
 if (( status != 0 && status != 1 )); then exit "$status"; fi
 if [[ ${SCA_GATE:-audit} == block ]]; then exit "$status"; fi

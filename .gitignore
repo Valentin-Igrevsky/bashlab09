@@ -10,3 +10,4 @@ pipeline/dast/reports/
 pipeline/trivy-report.json
 pipeline/artifacts/
 pipeline/unified-report.html
+pipeline/unified-report.json
