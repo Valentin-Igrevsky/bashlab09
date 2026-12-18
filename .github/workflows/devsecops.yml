@@ -101,7 +101,7 @@ jobs:
           output: pipeline/trivy-report.json
           severity: HIGH,CRITICAL
           scanners: vuln
-          exit-code: '0'
+          exit-code: ${{ inputs.isolate_dast && '0' || '1' }}
           cache: 'true'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
@@ -136,7 +136,7 @@ jobs:
           rules_file_name: pipeline/dast/zap-baseline.conf
           cmd_options: -z "-silent"
           allow_issue_writing: false
-          fail_action: false
+          fail_action: true
           artifact_name: zap-raw-reports
       - name: Collect ZAP reports
         if: always()
