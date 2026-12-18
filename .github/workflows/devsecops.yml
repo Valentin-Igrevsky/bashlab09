@@ -1,0 +1,179 @@
+name: DevSecOps Pipeline
+on:
+  push:
+    branches: [develop, main, quality-gates]
+    paths-ignore: ['report-lab09.md', 'evidence/**', 'README.md']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      isolate_dast:
+        description: Bypass the Trivy gate to test the DAST gate independently
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  IMAGE_NAME: lab09-app
+  APP_PORT: '8080'
+jobs:
+  sast:
+    name: SAST — Semgrep + Checkov
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install tools
+        run: pip install semgrep==1.172.0 checkov==3.3.18
+      - name: Semgrep scan
+        run: semgrep --config pipeline/sast/semgrep-rules.yml --json --output pipeline/sast/semgrep-report.json app/
+      - name: Checkov scan
+        run: checkov --config-file pipeline/sast/checkov-config.yaml > pipeline/sast/checkov-report.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sast-reports
+          path: pipeline/sast/*-report.json
+          if-no-files-found: error
+  sca:
+    name: SCA — Dependency-Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Restore NVD snapshot
+        id: nvd-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/dependency-check
+          key: nvd-11.1.1-seed-20261217-v1
+      - name: Download verified NVD seed on cache miss
+        if: steps.nvd-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .cache/dependency-check
+          curl --fail --location --retry 3 https://github.com/Valentin-Igrevsky/bashlab09/releases/download/nvd-seed-20261217/nvd-seed-11.1.1.tgz -o /tmp/nvd.tgz
+          echo "cd91f994b10d93af82719c3c7f456dde898e7f889abbacde3393c494fc586d5e  /tmp/nvd.tgz" | sha256sum --check
+          tar -xzf /tmp/nvd.tgz -C .cache/dependency-check
+      - name: Install pinned Dependency-Check CLI
+        run: |
+          curl --fail --location --retry 3 https://github.com/dependency-check/DependencyCheck/releases/download/v11.1.1/dependency-check-11.1.1-release.zip -o /tmp/dc.zip
+          echo '16f1c9de836a4e7353646d839cce36f0cfaf8db8d834b9eff9976b0854c9c423  /tmp/dc.zip' | sha256sum --check
+          unzip -q /tmp/dc.zip -d /tmp/dc
+          echo /tmp/dc/dependency-check/bin >> "$GITHUB_PATH"
+      - name: Dependency-Check scan in audit mode
+        run: pipeline/sca/dependency-check.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sca-reports
+          path: pipeline/sca/reports/
+          if-no-files-found: error
+  build-and-scan:
+    name: Build + Trivy Image Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [sast, sca]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build Docker image
+        run: docker build -t "${IMAGE_NAME}:${GITHUB_SHA}" app/
+      - name: Trivy image scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          format: json
+          output: pipeline/trivy-report.json
+          severity: HIGH,CRITICAL
+          scanners: vuln
+          exit-code: '0'
+          cache: 'true'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: trivy-report
+          path: pipeline/trivy-report.json
+          if-no-files-found: error
+  dast:
+    name: DAST — OWASP ZAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build-and-scan
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Start application
+        run: docker compose up -d --build
+      - name: Wait for app readiness
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent "http://127.0.0.1:${APP_PORT}/" >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: http://127.0.0.1:${{ env.APP_PORT }}
+          docker_name: zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+          rules_file_name: pipeline/dast/zap-baseline.conf
+          cmd_options: -z "-silent"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-raw-reports
+      - name: Collect ZAP reports
+        if: always()
+        run: |
+          mkdir -p pipeline/dast/reports
+          test ! -f report_json.json || cp report_json.json pipeline/dast/reports/zap-report.json
+          test ! -f report_html.html || cp report_html.html pipeline/dast/reports/zap-report.html
+          test ! -f report_xml.xml || cp report_xml.xml pipeline/dast/reports/zap-report.xml
+      - name: Stop application
+        if: always()
+        run: docker compose down
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: dast-reports
+          path: pipeline/dast/reports/
+          if-no-files-found: error
+  report:
+    name: Unified Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [sast, sca, build-and-scan, dast]
+    if: always()
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: pipeline/artifacts/
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Merge reports
+        run: python pipeline/merge_reports.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unified-report
+          path: |
+            pipeline/unified-report.html
+            pipeline/unified-report.json
+          if-no-files-found: error

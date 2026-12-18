@@ -1,0 +1,30 @@
+rules:
+  - id: python-sql-injection
+    languages: [python]
+    severity: ERROR
+    message: User input is interpolated into SQL; use placeholders and parameters.
+    metadata:
+      cwe: CWE-89
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $QUERY = f"..."
+              ...
+              $CUR.execute($QUERY, ...)
+          - pattern: $CUR.execute(f"...", ...)
+      - pattern-regex: (?is)\b(SELECT|INSERT|UPDATE|DELETE)\b
+  - id: python-hardcoded-secret
+    languages: [python]
+    severity: ERROR
+    message: A secret is embedded in source; obtain a secret value at runtime.
+    metadata:
+      cwe: CWE-798
+    patterns:
+      - pattern: $APP.config["SECRET_KEY"] = "..."
+  - id: python-unsafe-eval
+    languages: [python]
+    severity: ERROR
+    message: eval can execute arbitrary Python; use explicitly allowed operations.
+    metadata:
+      cwe: CWE-95
+    pattern: eval(...)

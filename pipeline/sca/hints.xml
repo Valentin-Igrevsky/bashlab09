@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hints xmlns="https://jeremylong.github.io/DependencyCheck/dependency-hint.1.4.xsd">
+  <hint><given><evidence type="product" source="requirements.txt" name="product" value="flask" confidence="HIGHEST"/></given><add>
+    <evidence type="vendor" source="lab09 CPE mapping" name="vendor" value="palletsprojects" confidence="HIGHEST"/>
+    <evidence type="product" source="lab09 CPE mapping" name="product" value="flask" confidence="HIGHEST"/>
+  </add></hint>
+  <hint><given><evidence type="product" source="requirements.txt" name="product" value="werkzeug" confidence="HIGHEST"/></given><add>
+    <evidence type="vendor" source="lab09 CPE mapping" name="vendor" value="palletsprojects" confidence="HIGHEST"/>
+    <evidence type="product" source="lab09 CPE mapping" name="product" value="werkzeug" confidence="HIGHEST"/>
+  </add></hint>
+  <hint><given><evidence type="product" source="requirements.txt" name="product" value="requests" confidence="HIGHEST"/></given><add>
+    <evidence type="vendor" source="lab09 CPE mapping" name="vendor" value="python-requests" confidence="HIGHEST"/>
+    <evidence type="product" source="lab09 CPE mapping" name="product" value="requests" confidence="HIGHEST"/>
+  </add></hint>
+</hints>

@@ -1,0 +1,12 @@
+.cache/
+.tools/
+venv/
+__pycache__/
+*.pyc
+*.db
+pipeline/sast/*-report.json
+pipeline/sca/reports/
+pipeline/dast/reports/
+pipeline/trivy-report.json
+pipeline/artifacts/
+pipeline/unified-report.html

@@ -1,0 +1,98 @@
+env:
+  contexts:
+  - excludePaths: []
+    name: baseline
+    urls:
+    - http://127.0.0.1:8080
+  parameters:
+    failOnError: true
+    progressToStdout: false
+jobs:
+- parameters:
+    enableTags: false
+    maxAlertsPerRule: 10
+  type: passiveScan-config
+- parameters:
+    maxDuration: 1
+    url: http://127.0.0.1:8080
+  type: spider
+- parameters:
+    maxDuration: 0
+  type: passiveScan-wait
+- parameters:
+    format: Long
+    summaryFile: /tmp/zap_out.json
+  rules:
+  - action: WARN
+    customMessage: ''
+    id: 10017
+  - action: WARN
+    customMessage: ''
+    id: 10019
+  - action: FAIL
+    customMessage: ''
+    id: 10020
+  - action: WARN
+    customMessage: ''
+    id: 10021
+  - action: WARN
+    customMessage: ''
+    id: 10023
+  - action: FAIL
+    customMessage: ''
+    id: 10036
+  - action: FAIL
+    customMessage: ''
+    id: 10038
+  - action: FAIL
+    customMessage: ''
+    id: 10040
+  - action: WARN
+    customMessage: ''
+    id: 10010
+  - action: WARN
+    customMessage: ''
+    id: 10054
+  - action: IGNORE
+    customMessage: ''
+    id: 10024
+  - action: IGNORE
+    customMessage: ''
+    id: 10111
+  - action: IGNORE
+    customMessage: ''
+    id: 10112
+  - action: FAIL
+    customMessage: ''
+    id: 40012
+  - action: FAIL
+    customMessage: ''
+    id: 40014
+  - action: FAIL
+    customMessage: ''
+    id: 40018
+  - action: FAIL
+    customMessage: ''
+    id: 40019
+  type: outputSummary
+- parameters:
+    reportDescription: ''
+    reportDir: /zap/wrk/
+    reportFile: reports/zap-report.html
+    reportTitle: ZAP Scanning Report
+    template: traditional-html
+  type: report
+- parameters:
+    reportDescription: ''
+    reportDir: /zap/wrk/
+    reportFile: reports/zap-report.xml
+    reportTitle: ZAP Scanning Report
+    template: traditional-xml
+  type: report
+- parameters:
+    reportDescription: ''
+    reportDir: /zap/wrk/
+    reportFile: reports/zap-report.json
+    reportTitle: ZAP Scanning Report
+    template: traditional-json
+  type: report

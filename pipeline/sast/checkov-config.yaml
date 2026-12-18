@@ -1,0 +1,9 @@
+framework:
+  - dockerfile
+file:
+  - app/Dockerfile
+quiet: true
+soft-fail: true
+skip-download: true
+output:
+  - json
