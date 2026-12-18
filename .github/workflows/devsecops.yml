@@ -72,6 +72,8 @@ jobs:
           unzip -q /tmp/dc.zip -d /tmp/dc
           echo /tmp/dc/dependency-check/bin >> "$GITHUB_PATH"
       - name: Dependency-Check scan in audit mode
+        env:
+          DC_BIN: /tmp/dc/dependency-check/bin/dependency-check.sh
         run: pipeline/sca/dependency-check.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
