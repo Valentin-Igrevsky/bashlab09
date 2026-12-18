@@ -1,0 +1,7 @@
+2026-12-18 UTC
+Stopped the stalled local Alpine download (Ctrl-C, exit 130).
+Executed: docker compose -f lab09/docker-compose.yml down
+Removed lab09-app-1 and lab09_default.
+Kept lab08 and other laboratories untouched.
+Reports and Docker images retained.
+The final Alpine image and readiness checks were validated in GitHub Actions.

@@ -1,0 +1,20 @@
+HTTP/1.1 200 OK
+Server: Werkzeug/2.2.3 Python/3.11.18
+Date: Fri, 18 Dec 2026 05:53:55 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 625
+Set-Cookie: session=guest-session-id; Path=/
+Connection: close
+
+
+    <h1>Vulnerable DAST Demo App</h1>
+    <p>Пример уязвимого приложения для лабораторной по DAST.</p>
+    <ul>
+      <li><a href="/echo?msg=Hello">Reflected XSS / echo</a></li>
+      <li><a href="/search?username=admin">SQL Injection / search</a></li>
+      <li><a href="/login">Небезопасный логин</a></li>
+      <li><a href="/profile">Профиль (зависит от cookie)</a></li>
+      <li><a href="/admin">«Админка» без нормальной авторизации</a></li>
+      <li><a href="/files/">Directory listing</a></li>
+    </ul>
+    

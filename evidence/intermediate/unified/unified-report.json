@@ -1,0 +1,97 @@
+{
+  "scans": [
+    {
+      "source": "Semgrep",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "Checkov",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "Dependency-Check",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "Trivy",
+      "status": "PRESENT",
+      "count": 4
+    },
+    {
+      "source": "ZAP",
+      "status": "PRESENT",
+      "count": 2
+    }
+  ],
+  "findings": [
+    {
+      "source": "Trivy",
+      "id": "CVE-2026-124747",
+      "severity": "HIGH",
+      "target": "lab09-app:760e44f49733c3627ead9b6a88edb22f73c4a546 (alpine 3.25.1): busybox@1.38.0-r9",
+      "title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+      "description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+      "fix": "1.38.0-r12",
+      "score": "",
+      "origin": "os-pkgs/alpine"
+    },
+    {
+      "source": "Trivy",
+      "id": "CVE-2026-124747",
+      "severity": "HIGH",
+      "target": "lab09-app:760e44f49733c3627ead9b6a88edb22f73c4a546 (alpine 3.25.1): busybox-binsh@1.38.0-r9",
+      "title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+      "description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+      "fix": "1.38.0-r12",
+      "score": "",
+      "origin": "os-pkgs/alpine"
+    },
+    {
+      "source": "Trivy",
+      "id": "CVE-2026-119586",
+      "severity": "HIGH",
+      "target": "lab09-app:760e44f49733c3627ead9b6a88edb22f73c4a546 (alpine 3.25.1): sqlite-libs@3.54.1-r0",
+      "title": "sqlite: sqlite: Arbitrary command execution via .recover command",
+      "description": "SQLite command-line shell through 3.54.1 contains a command injection vulnerability in the .recover command that emits attacker-planted dot-commands stored in sqlite_schema.sql values verbatim. Attackers can craft a database whose schema holds a valid CREATE statement followed by a .shell or .system line, executing OS commands when victims pipe .recover output into sqlite3.",
+      "fix": "3.54.1-r1",
+      "score": "",
+      "origin": "os-pkgs/alpine"
+    },
+    {
+      "source": "Trivy",
+      "id": "CVE-2026-124747",
+      "severity": "HIGH",
+      "target": "lab09-app:760e44f49733c3627ead9b6a88edb22f73c4a546 (alpine 3.25.1): ssl_client@1.38.0-r9",
+      "title": "busybox: Heap buffer overflow in wget FTP resume when the resume offset exceeds the reported file size",
+      "description": "A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).",
+      "fix": "1.38.0-r12",
+      "score": "",
+      "origin": "os-pkgs/alpine"
+    },
+    {
+      "source": "ZAP",
+      "id": "10111",
+      "severity": "INFORMATIONAL",
+      "target": "http://127.0.0.1:8080/login [username]",
+      "title": "Authentication Request Identified",
+      "description": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+      "fix": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+      "score": "",
+      "origin": ""
+    },
+    {
+      "source": "ZAP",
+      "id": "10112",
+      "severity": "INFORMATIONAL",
+      "target": "http://127.0.0.1:8080/login [session]",
+      "title": "Session Management Response Identified",
+      "description": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+      "fix": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+      "score": "",
+      "origin": ""
+    }
+  ]
+}

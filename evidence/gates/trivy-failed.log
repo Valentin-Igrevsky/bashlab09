@@ -1,0 +1,238 @@
+Build + Trivy Image Scan	Trivy image scan	﻿2026-12-18T06:09:10.8228679Z ##[group]Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8229168Z with:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8229558Z   version: v0.77.0
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8229939Z   image-ref: lab09-app:375abc0b3ad9a9795fa6242a0472c8638cdb63d6
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8230374Z   format: json
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8230695Z   output: pipeline/trivy-report.json
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8231047Z   severity: HIGH,CRITICAL
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8231428Z   scanners: vuln
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8231728Z   exit-code: 1
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8232030Z   cache: true
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8232335Z   scan-type: image
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8232639Z   scan-ref: .
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8233008Z   ignore-unfixed: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8233318Z   vuln-type: os,library
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8233870Z   cache-dir: /home/runner/work/bashlab09/bashlab09/.cache/trivy
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8234298Z   list-all-pkgs: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8234652Z   skip-setup-trivy: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8237385Z   token-setup-trivy: ***
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8237785Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8238088Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8238430Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8238753Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8305428Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8438190Z ##[group]Run aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8438704Z with:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8439030Z   version: v0.77.0
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8439338Z   cache: true
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8441827Z   token: ***
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8442159Z   path: $HOME/.local/bin
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8442523Z   github-server-url: https://github.com
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8442914Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8443227Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8443554Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8443887Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8454071Z ##[start-action display=Binary dir;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.binary-dir]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8478229Z ##[group]Run echo "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8478842Z ^[[36;1mecho "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8505123Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8505665Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8505969Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8506737Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8507076Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8589047Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.binary-dir;outcome=success;conclusion=success;duration_ms=13]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8594285Z ##[start-action display=Check the version for caching;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8603132Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8606182Z ##[start-action display=Restore Trivy binary from cache;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.cache]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8669775Z ##[group]Run actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8670280Z with:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8670617Z   path: /home/runner/.local/bin/trivy-bin
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8671059Z   key: trivy-binary-v0.77.0-Linux-X64
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8671479Z   enableCrossOsArchive: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8671866Z   fail-on-cache-miss: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8672187Z   lookup-only: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8672578Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8672873Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8673239Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:10.8673546Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.0937105Z Cache hit for: trivy-binary-v0.77.0-Linux-X64
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.4840060Z Received 48570463 of 48570463 (100.0%), 154.9 MBs/sec
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.4840599Z Cache Size: ~46 MB (48570463 B)
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.4864763Z [command]/usr/bin/tar -xf /home/runner/work/_temp/884fdc82-d39c-4e32-a0b2-f880ea8c298a/cache.tzst -P -C /home/runner/work/bashlab09/bashlab09 --use-compress-program unzstd
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7314343Z Cache restored successfully
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7405407Z Cache restored from key: trivy-binary-v0.77.0-Linux-X64
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7495012Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.cache;outcome=success;conclusion=success;duration_ms=888]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7498807Z ##[start-action display=Checkout install script;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_checkout]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7506510Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_checkout;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7509134Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_2]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7515480Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7518408Z ##[start-action display=Add Trivy binary to $GITHUB_PATH;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_3]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7543434Z ##[group]Run echo /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7543991Z ^[[36;1mecho /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7567887Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7568387Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7568722Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7569081Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7569392Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7622688Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__run_3;outcome=success;conclusion=success;duration_ms=10]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7625967Z ##[start-action display=Save Trivy binary to cache;id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_cache]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7636117Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7650595Z ##[end-action id=__aquasecurity_trivy-action.__aquasecurity_setup-trivy;outcome=success;conclusion=success;duration_ms=934]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7653353Z ##[start-action display=Get current date;id=__aquasecurity_trivy-action.date]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7674453Z ##[group]Run echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7674998Z ^[[36;1mecho "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7699294Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7699725Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7700213Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7700550Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7700881Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7787662Z ##[end-action id=__aquasecurity_trivy-action.date;outcome=success;conclusion=success;duration_ms=13]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7790392Z ##[start-action display=Restore DB from cache;id=__aquasecurity_trivy-action.__actions_cache]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7837457Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7837974Z with:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7838366Z   path: /home/runner/work/bashlab09/bashlab09/.cache/trivy
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7838802Z   key: cache-trivy-2026-12-18
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7839179Z   restore-keys: cache-trivy-
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7839558Z   enableCrossOsArchive: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7839953Z   fail-on-cache-miss: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7840385Z   lookup-only: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7840706Z   save-always: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7841057Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7841338Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7841699Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.7842029Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:11.9994298Z Cache hit for: cache-trivy-2026-12-18
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:12.6229637Z Received 111140023 of 111140023 (100.0%), 195.6 MBs/sec
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:12.6230739Z Cache Size: ~106 MB (111140023 B)
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:12.6254571Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2cae693a-718f-4158-83f4-0eaca4b5bc2b/cache.tzst -P -C /home/runner/work/bashlab09/bashlab09 --use-compress-program unzstd
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.5907675Z Cache restored successfully
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.7923218Z Cache restored from key: cache-trivy-2026-12-18
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8031625Z ##[end-action id=__aquasecurity_trivy-action.__actions_cache;outcome=success;conclusion=success;duration_ms=3024]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8036386Z ##[start-action display=Set GitHub Path;id=__aquasecurity_trivy-action.__run]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8393620Z ##[group]Run echo "$GITHUB_ACTION_PATH" >> $GITHUB_PATH
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8394153Z ^[[36;1mecho "$GITHUB_ACTION_PATH" >> $GITHUB_PATH^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8418863Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8419451Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8420045Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8420391Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8420999Z   GITHUB_ACTION_PATH: /home/runner/work/_actions/aquasecurity/trivy-action/ed142fd0673e97e23eac54620cfb913e5ce36c25
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.8421582Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9150680Z ##[end-action id=__aquasecurity_trivy-action.__run;outcome=success;conclusion=success;duration_ms=111]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9153732Z ##[start-action display=Clear Trivy Envs file;id=__aquasecurity_trivy-action.__run_2]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9452327Z ##[group]Run rm -f trivy_envs.txt
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9452799Z ^[[36;1mrm -f trivy_envs.txt^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9453220Z ^[[36;1mtouch trivy_envs.txt^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9477884Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9478378Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9478752Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9479092Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9479441Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9833317Z ##[end-action id=__aquasecurity_trivy-action.__run_2;outcome=success;conclusion=success;duration_ms=67]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:14.9840336Z ##[start-action display=Set Trivy environment variables;id=__aquasecurity_trivy-action.__run_3]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0194373Z ##[group]Run # Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0195439Z ^[[36;1m# Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0196359Z ^[[36;1m# This limitation affects how we handle default values and empty inputs.^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0196988Z ^[[36;1m# For more information, see: https://github.com/actions/runner/issues/924^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0197492Z ^[[36;1m^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0197948Z ^[[36;1m# The following logic implements the configuration priority described in the README:^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0198531Z ^[[36;1m#^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0198813Z ^[[36;1m# Inputs^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0199181Z ^[[36;1m# Environment Variables^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0199558Z ^[[36;1m# Config File^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0199912Z ^[[36;1m# Defaults^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0200242Z ^[[36;1m#^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0200727Z ^[[36;1m# As noted above defaults are awkward to handle as GitHub Actions will inject those values as the input^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0201442Z ^[[36;1m# if the caller doesn't provide them, thus if the input matches the default we don't set it as we^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0202163Z ^[[36;1m# can't tell the difference.  Plus if we did set it when it was the default value then it could potentially^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0202969Z ^[[36;1m# override an external environment variable, or something in the callers configuration file, which then wouldn't^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0203649Z ^[[36;1m# match the configuration priority that is documented.^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0204087Z ^[[36;1mset_env_var_if_provided() {^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0204476Z ^[[36;1m  local var_name="$1"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0204852Z ^[[36;1m  local input_value="$2"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0205260Z ^[[36;1m  local default_value="$3"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0205797Z ^[[36;1m^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0206315Z ^[[36;1m  if [ -n "$input_value" ] && [ "$input_value" != "$default_value" ]; then^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0207416Z ^[[36;1m    # If action was provided with explicit input by the caller set that^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0208306Z ^[[36;1m    # Use printf %q to safely escape special characters and prevent command injection^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0208936Z ^[[36;1m    printf 'export %s=%q\n' "$var_name" "$input_value" >> trivy_envs.txt^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0209382Z ^[[36;1m  fi^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0209682Z ^[[36;1m}^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0210010Z ^[[36;1m^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0210422Z ^[[36;1m# Set environment variables, handling those with default values^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0211089Z ^[[36;1m# cf. https://aquasecurity.github.io/trivy/latest/docs/configuration/#environment-variables^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0211710Z ^[[36;1mset_env_var_if_provided "TRIVY_INPUT" "$INPUT_INPUT" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0212363Z ^[[36;1mset_env_var_if_provided "TRIVY_EXIT_CODE" "$INPUT_EXIT_CODE" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0212925Z ^[[36;1mset_env_var_if_provided "TRIVY_IGNORE_UNFIXED" "$INPUT_IGNORE_UNFIXED" "false"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0213521Z ^[[36;1mset_env_var_if_provided "TRIVY_PKG_TYPES" "$INPUT_VULN_TYPE" "os,library"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0214191Z ^[[36;1mset_env_var_if_provided "TRIVY_SEVERITY" "$INPUT_SEVERITY" "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0214819Z ^[[36;1mset_env_var_if_provided "TRIVY_FORMAT" "$INPUT_FORMAT" "table"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0215384Z ^[[36;1mset_env_var_if_provided "TRIVY_TEMPLATE" "$INPUT_TEMPLATE" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0216080Z ^[[36;1mset_env_var_if_provided "TRIVY_OUTPUT" "$INPUT_OUTPUT" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0216618Z ^[[36;1mset_env_var_if_provided "TRIVY_SKIP_DIRS" "$INPUT_SKIP_DIRS" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0217141Z ^[[36;1mset_env_var_if_provided "TRIVY_SKIP_FILES" "$INPUT_SKIP_FILES" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0217731Z ^[[36;1mset_env_var_if_provided "TRIVY_TIMEOUT" "$INPUT_TIMEOUT" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0218236Z ^[[36;1mset_env_var_if_provided "TRIVY_IGNORE_POLICY" "$INPUT_IGNORE_POLICY" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0218793Z ^[[36;1mset_env_var_if_provided "TRIVY_QUIET" "$INPUT_HIDE_PROGRESS" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0219404Z ^[[36;1mset_env_var_if_provided "TRIVY_LIST_ALL_PKGS" "$INPUT_LIST_ALL_PKGS" "false"^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0219962Z ^[[36;1mset_env_var_if_provided "TRIVY_SCANNERS" "$INPUT_SCANNERS" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0220522Z ^[[36;1mset_env_var_if_provided "TRIVY_CONFIG" "$INPUT_TRIVY_CONFIG" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0221015Z ^[[36;1mset_env_var_if_provided "TRIVY_TF_VARS" "$INPUT_TF_VARS" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0221570Z ^[[36;1mset_env_var_if_provided "TRIVY_DOCKER_HOST" "$INPUT_DOCKER_HOST" ""^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0245149Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0245734Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0246120Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0246502Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0246859Z   INPUT_INPUT: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0247162Z   INPUT_EXIT_CODE: 1
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0247709Z   INPUT_IGNORE_UNFIXED: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0248110Z   INPUT_VULN_TYPE: os,library
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0248479Z   INPUT_SEVERITY: HIGH,CRITICAL
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0248889Z   INPUT_FORMAT: json
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0249239Z   INPUT_TEMPLATE: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0249594Z   INPUT_OUTPUT: pipeline/trivy-report.json
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0250025Z   INPUT_SKIP_DIRS: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0250403Z   INPUT_SKIP_FILES: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0250718Z   INPUT_TIMEOUT: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0251026Z   INPUT_IGNORE_POLICY: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0251393Z   INPUT_HIDE_PROGRESS: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0251712Z   INPUT_LIST_ALL_PKGS: false
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0252124Z   INPUT_SCANNERS: vuln
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0252433Z   INPUT_TRIVY_CONFIG: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0252722Z   INPUT_TF_VARS: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0253101Z   INPUT_DOCKER_HOST: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0253446Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0727369Z ##[end-action id=__aquasecurity_trivy-action.__run_3;outcome=success;conclusion=success;duration_ms=88]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0733183Z ##[start-action display=Run Trivy;id=__aquasecurity_trivy-action.__run_4]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0968826Z ##[group]Run entrypoint.sh
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0969457Z ^[[36;1mentrypoint.sh^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.0999763Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1000319Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1000709Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1001183Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1001568Z   INPUT_SCAN_TYPE: image
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1002001Z   INPUT_IMAGE_REF: lab09-app:375abc0b3ad9a9795fa6242a0472c8638cdb63d6
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1002457Z   INPUT_SCAN_REF: .
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1002833Z   INPUT_TRIVYIGNORES: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1003160Z   INPUT_GITHUB_PAT: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1003496Z   INPUT_LIMIT_SEVERITIES_FOR_SARIF: 
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1003966Z   TRIVY_CACHE_DIR: /home/runner/work/bashlab09/bashlab09/.cache/trivy
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1004618Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.1626037Z Running Trivy with options: trivy image lab09-app:375abc0b3ad9a9795fa6242a0472c8638cdb63d6
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:15.2881515Z 2026-12-18T06:09:15Z	INFO	[vuln] Vulnerability scanning is enabled
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:18.9190851Z 2026-12-18T06:09:18Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.0902894Z 2026-12-18T06:09:19Z	INFO	Detected OS	family="debian" version="13.8"
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1023945Z 2026-12-18T06:09:19Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1024952Z 2026-12-18T06:09:19Z	INFO	Number of language-specific files	num=1
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1026181Z 2026-12-18T06:09:19Z	INFO	[python-pkg] Detecting vulnerabilities...
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1051523Z 2026-12-18T06:09:19Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1318415Z ##[error]Process completed with exit code 1.
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1326403Z ##[end-action id=__aquasecurity_trivy-action.__run_4;outcome=failure;conclusion=failure;duration_ms=4059]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1330700Z ##[start-action display=Remove Trivy Envs file;id=__aquasecurity_trivy-action.__run_5]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1355248Z ##[group]Run rm -f trivy_envs.txt
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1356001Z ^[[36;1mrm -f trivy_envs.txt^[[0m
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1380148Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1380595Z env:
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1380912Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1381331Z   APP_PORT: 8080
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1381631Z ##[endgroup]
+Build + Trivy Image Scan	Trivy image scan	2026-12-18T06:09:19.1647814Z ##[end-action id=__aquasecurity_trivy-action.__run_5;outcome=success;conclusion=success;duration_ms=31]

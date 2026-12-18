@@ -1,0 +1,44 @@
+{
+  "before": {
+    "semgrep": 3,
+    "checkov_failed": 2,
+    "dependency_check": 11,
+    "trivy": 70,
+    "zap_types": 9,
+    "zap_instances": 29,
+    "zap_by_risk": {
+      "High": 0,
+      "Medium": 2,
+      "Low": 4,
+      "Informational": 3
+    }
+  },
+  "intermediate": {
+    "semgrep": 0,
+    "checkov_failed": 0,
+    "dependency_check": 0,
+    "trivy": 4,
+    "zap_types": 2,
+    "zap_instances": 2,
+    "zap_by_risk": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Informational": 2
+    }
+  },
+  "after": {
+    "semgrep": 0,
+    "checkov_failed": 0,
+    "dependency_check": 0,
+    "trivy": 0,
+    "zap_types": 3,
+    "zap_instances": 3,
+    "zap_by_risk": {
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Informational": 3
+    }
+  }
+}

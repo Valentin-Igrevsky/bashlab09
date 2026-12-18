@@ -1,0 +1,12 @@
+SCA — Dependency-Check	Dependency-Check scan in audit mode	﻿2026-12-18T06:02:17.7983663Z ##[group]Run pipeline/sca/dependency-check.sh
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.7984200Z ^[[36;1mpipeline/sca/dependency-check.sh^[[0m
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8021324Z shell: /usr/bin/bash -e {0}
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8021691Z env:
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8021959Z   IMAGE_NAME: lab09-app
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8022276Z   APP_PORT: 8080
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8022718Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8023420Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8023969Z   MAVEN_ARGS: -ntp
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8024263Z ##[endgroup]
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8215112Z pipeline/sca/dependency-check.sh: line 18: dependency-check: command not found
+SCA — Dependency-Check	Dependency-Check scan in audit mode	2026-12-18T06:02:17.8235045Z ##[error]Process completed with exit code 127.

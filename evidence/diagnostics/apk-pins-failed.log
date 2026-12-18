@@ -1,0 +1,111 @@
+Build + Trivy Image Scan	Build Docker image	﻿2026-12-18T06:14:11.0636725Z ##[group]Run docker build -t "${IMAGE_NAME}:${GITHUB_SHA}" app/
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.0638421Z ^[[36;1mdocker build -t "${IMAGE_NAME}:${GITHUB_SHA}" app/^[[0m
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.0681407Z shell: /usr/bin/bash -e {0}
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.0682957Z env:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.0684412Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.0685889Z   APP_PORT: 8080
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.0687153Z ##[endgroup]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5597954Z #0 building with "default" instance using docker driver
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5599528Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5600355Z #1 [internal] load build definition from Dockerfile
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5602388Z #1 transferring dockerfile: 901B done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5604208Z #1 DONE 0.0s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5604966Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.5607533Z #2 [internal] load metadata for docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.7906914Z #2 ...
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.7907365Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.7907674Z #3 [auth] library/python:pull token for registry-1.docker.io
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.7908265Z #3 DONE 0.0s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.9409944Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:11.9411236Z #2 [internal] load metadata for docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.2915555Z #2 DONE 0.9s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4215604Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4217365Z #4 [internal] load .dockerignore
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4217953Z #4 transferring context: 2B done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4218370Z #4 DONE 0.0s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4218577Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4218746Z #5 [internal] load build context
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4219522Z #5 transferring context: 6.68kB done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4220108Z #5 DONE 0.0s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4220307Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4221057Z #6 [1/5] FROM docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4222479Z #6 resolve docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586 0.0s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.4223934Z #6 sha256:17a379cb28c73530a4c0fad41cf2d78079df76938d611bf5d21790798a971f95 249B / 249B 0.1s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.5616596Z #6 sha256:cf0c19016e9845a08cfb3074025e86e2cf81172411e68b8f05a28b555c7cb051 16.17MB / 16.17MB 0.2s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.5617876Z #6 sha256:19a91ef7d953f50d684fd65e18387fc02825e4448fd7f672c509fed09e9c1bf0 0B / 412.02kB 0.2s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.7064130Z #6 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0B / 3.87MB 0.2s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.7065156Z #6 sha256:19a91ef7d953f50d684fd65e18387fc02825e4448fd7f672c509fed09e9c1bf0 412.02kB / 412.02kB 0.2s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.7066001Z #6 sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 3.87MB / 3.87MB 0.2s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.7066642Z #6 extracting sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1 0.1s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.7067254Z #6 extracting sha256:19a91ef7d953f50d684fd65e18387fc02825e4448fd7f672c509fed09e9c1bf0 0.1s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.7067720Z #6 DONE 0.4s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.8567346Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.8569511Z #6 [1/5] FROM docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:12.8571417Z #6 extracting sha256:cf0c19016e9845a08cfb3074025e86e2cf81172411e68b8f05a28b555c7cb051
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.0307654Z #6 extracting sha256:cf0c19016e9845a08cfb3074025e86e2cf81172411e68b8f05a28b555c7cb051 0.3s done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.0316538Z #6 DONE 0.7s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.1880484Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.1881880Z #6 [1/5] FROM docker.io/library/python:3.11-alpine@sha256:66efe2080936ef8bc36355278e0df15159d1287a020af34176d0079e9b8d4586
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.1883376Z #6 extracting sha256:17a379cb28c73530a4c0fad41cf2d78079df76938d611bf5d21790798a971f95 done
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.1894820Z #6 DONE 0.7s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.1895178Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:13.1895314Z #7 [2/5] WORKDIR /app
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.4904040Z #7 DONE 1.5s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.6527514Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.6528498Z #8 [3/5] COPY requirements.txt .
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.6528860Z #8 DONE 0.0s
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.6528987Z 
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.6529724Z #9 [4/5] RUN apk add --no-cache --upgrade busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.8964227Z #9 0.394 ERROR: unable to select packages:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9695979Z #9 0.395   oils-for-unix-binsh-0.37.0-r0:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9696478Z #9 0.395     conflicts: busybox-binsh-1.38.0-r13[cmd:sh=0.37.0-r0]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9696873Z #9 0.395     satisfies: alpine-baselayout-3.8.0-r0[/bin/sh]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9697243Z #9 0.395                ca-certificates-20261020-r0[/bin/sh]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9697545Z #9 0.395   busybox-1.38.0-r13:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9697823Z #9 0.395     breaks: world[busybox=1.38.0-r12]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9698188Z #9 0.395     satisfies: busybox-binsh-1.38.0-r13[busybox=1.38.0-r13]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9698560Z #9 0.395   ssl_client-1.38.0-r13:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9698856Z #9 0.395     breaks: world[ssl_client=1.38.0-r12]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9699162Z #9 0.395   busybox-binsh-1.38.0-r13:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9699532Z #9 0.395     conflicts: oils-for-unix-binsh-0.37.0-r0[cmd:sh=1.38.0-r13]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9699908Z #9 0.395     breaks: world[busybox-binsh=1.38.0-r12]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9700257Z #9 0.395     satisfies: alpine-baselayout-3.8.0-r0[/bin/sh]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9700670Z #9 0.395                ca-certificates-20261020-r0[/bin/sh]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9702358Z #9 ERROR: process "/bin/sh -c apk add --no-cache --upgrade busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser" did not complete successfully: exit code: 6
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9703438Z ------
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9704471Z  > [4/5] RUN apk add --no-cache --upgrade busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9705768Z 0.395   busybox-1.38.0-r13:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9706019Z 0.395     breaks: world[busybox=1.38.0-r12]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9706360Z 0.395     satisfies: busybox-binsh-1.38.0-r13[busybox=1.38.0-r13]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9706684Z 0.395   ssl_client-1.38.0-r13:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9706940Z 0.395     breaks: world[ssl_client=1.38.0-r12]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9707226Z 0.395   busybox-binsh-1.38.0-r13:
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9707554Z 0.395     conflicts: oils-for-unix-binsh-0.37.0-r0[cmd:sh=1.38.0-r13]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9707979Z 0.395     breaks: world[busybox-binsh=1.38.0-r12]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9708331Z 0.395     satisfies: alpine-baselayout-3.8.0-r0[/bin/sh]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9708664Z 0.395                ca-certificates-20261020-r0[/bin/sh]
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9708942Z ------
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9724241Z Dockerfile:4
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9724565Z --------------------
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9724790Z    2 |     WORKDIR /app
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9725075Z    3 |     COPY requirements.txt .
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9726060Z    4 | >>> RUN apk add --no-cache --upgrade busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9727122Z    5 |     COPY --chown=appuser:appuser app.py wsgi.py ./
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9727621Z    6 |     ENV APP_DB_PATH=/tmp/lab09.db
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9728042Z --------------------
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9729987Z ERROR: failed to build: failed to solve: process "/bin/sh -c apk add --no-cache --upgrade busybox=1.38.0-r12 busybox-binsh=1.38.0-r12 ssl_client=1.38.0-r12 sqlite-libs=3.54.1-r1 && pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip setuptools && adduser -D -u 10001 appuser" did not complete successfully: exit code: 6
+Build + Trivy Image Scan	Build Docker image	2026-12-18T06:14:14.9774600Z ##[error]Process completed with exit code 1.
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-18T06:14:14.9861666Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9862063Z with:
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9862264Z   name: trivy-report
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9862499Z   path: pipeline/trivy-report.json
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9862761Z   if-no-files-found: error
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9862997Z   compression-level: 6
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9863209Z   overwrite: false
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9863422Z   include-hidden-files: false
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9863655Z   archive: true
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9864108Z env:
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9864301Z   IMAGE_NAME: lab09-app
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9864517Z   APP_PORT: 8080
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:14.9864714Z ##[endgroup]
+Build + Trivy Image Scan	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-18T06:14:15.1183341Z ##[error]No files were found with the provided path: pipeline/trivy-report.json. No artifacts will be uploaded.

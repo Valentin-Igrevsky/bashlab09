@@ -1,0 +1,125 @@
+DAST — OWASP ZAP	ZAP baseline scan	﻿2026-12-18T06:10:08.1754578Z ##[group]Run zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1755098Z with:
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1755495Z   target: http://127.0.0.1:8080
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1756189Z   docker_name: zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1756831Z   rules_file_name: pipeline/dast/zap-baseline.conf
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1757246Z   cmd_options: -z "-silent"
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1757609Z   allow_issue_writing: false
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1757994Z   fail_action: true
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1758317Z   artifact_name: zap-raw-reports
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1760608Z   token: ***
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1760948Z   issue_title: ZAP Scan Baseline Report
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1761327Z env:
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1761646Z   IMAGE_NAME: lab09-app
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1762009Z   APP_PORT: 8080
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.1762350Z ##[endgroup]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.3483858Z starting the program
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.3485006Z github run id :50237551828
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.3489719Z (node:2747) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.3490647Z (Use `node --trace-deprecation ...` to show where the warning was created)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.3588275Z [command]/usr/bin/chmod a+w /home/runner/work/bashlab09/bashlab09
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:08.3673358Z [command]/usr/bin/docker pull zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c -q
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:32.8201536Z docker.io/zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:32.8226493Z [command]/usr/bin/docker run -v /home/runner/work/bashlab09/bashlab09:/zap/wrk/:rw --network=host -e ZAP_AUTH_HEADER -e ZAP_AUTH_HEADER_VALUE -e ZAP_AUTH_HEADER_SITE -t zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c zap-baseline.py -t http://127.0.0.1:8080 -J report_json.json -w report_md.md -r report_html.html -z -silent -c pipeline/dast/zap-baseline.conf
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:39.1630987Z Using the Automation Framework
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2164319Z Total of 13 URLs
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2165314Z PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2166666Z PASS: In Page Banner Information Leak [10009]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2167415Z PASS: Cookie Without Secure Flag [10011]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2168283Z PASS: Re-examine Cache-control Directives [10015]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2169171Z PASS: Cross-Domain JavaScript Source File Inclusion [10017]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2170093Z PASS: Content-Type Header Missing [10019]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2170937Z PASS: Information Disclosure - Debug Error Messages [10023]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2172039Z PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2173246Z PASS: Information Disclosure - Suspicious Comments [10027]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2174060Z PASS: Off-site Redirect [10028]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2174775Z PASS: Cookie Poisoning [10029]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2175543Z PASS: User Controllable Charset [10030]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2176392Z PASS: User Controllable HTML Element Attribute (Potential XSS) [10031]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2177075Z PASS: Viewstate [10032]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2177674Z PASS: Directory Browsing [10033]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2178465Z PASS: Heartbleed OpenSSL Vulnerability (Indicative) [10034]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2179386Z PASS: Strict-Transport-Security Header [10035]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2180159Z PASS: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2181006Z PASS: X-Backend-Server Header Information Leak [10039]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2181640Z PASS: Secure Pages Include Mixed Content [10040]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2182382Z PASS: HTTP to HTTPS Insecure Transition in Form Post [10041]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2183117Z PASS: HTTPS to HTTP Insecure Transition in Form Post [10042]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2183831Z PASS: User Controllable JavaScript Event (XSS) [10043]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2185009Z PASS: Big Redirect Detected (Potential Sensitive Information Leak) [10044]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2186204Z PASS: Retrieved from Cache [10050]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2186857Z PASS: X-ChromeLogger-Data (XCOLD) Header Information Leak [10052]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2187558Z PASS: CSP [10055]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2188036Z PASS: X-Debug-Token Information Leak [10056]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2188660Z PASS: Username Hash Found [10057]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2189215Z PASS: X-AspNet-Version Response Header [10061]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2189803Z PASS: PII Disclosure [10062]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2190330Z PASS: Timestamp Disclosure [10096]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2190827Z PASS: Hash Disclosure [10097]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2191360Z PASS: Cross-Domain Misconfiguration [10098]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2191930Z PASS: Weak Authentication Method [10105]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2192493Z PASS: Reverse Tabnabbing [10108]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2193028Z PASS: Modern Web Application [10109]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2193607Z PASS: Verification Request Identified [10113]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2194320Z PASS: Script Served From Malicious Domain (polyfill) [10115]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2194973Z PASS: ZAP is Out of Date [10116]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2195511Z PASS: Absence of Anti-CSRF Tokens [10202]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2196226Z PASS: Private IP Disclosure [2]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2196891Z PASS: Server Side Technology Version with Known Vulnerabilities [20020]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2197575Z PASS: Session ID in URL Rewrite [3]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2198137Z PASS: Script Passive Scan Rules [50001]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2198707Z PASS: Stats Passive Scan Rule [50003]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2199295Z PASS: Insecure JSF ViewState [90001]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2199807Z PASS: Java Serialization Object [90002]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2200374Z PASS: Sub Resource Integrity Attribute Missing [90003]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2201018Z PASS: Charset Mismatch [90011]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2201578Z PASS: Application Error Disclosure [90022]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2202138Z PASS: WSDL File Detection [90030]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2202658Z PASS: Loosely Scoped Cookie [90033]
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2203327Z IGNORE: Information Disclosure - Sensitive Information in URL [10024] x 1 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2204124Z 	http://127.0.0.1:8080/search?username=admin (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2204858Z IGNORE: Authentication Request Identified [10111] x 1 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2205452Z 	http://127.0.0.1:8080/login (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2206208Z IGNORE: Session Management Response Identified [10112] x 2 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2206792Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2207278Z 	http://127.0.0.1:8080/ (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2207827Z WARN-NEW: Cookie No HttpOnly Flag [10010] x 2 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2208955Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2209543Z 	http://127.0.0.1:8080/ (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2210139Z WARN-NEW: X-Content-Type-Options Header Missing [10021] x 5 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2210992Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2211559Z 	http://127.0.0.1:8080/echo?msg=Hello (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2212075Z 	http://127.0.0.1:8080/files/ (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2212621Z 	http://127.0.0.1:8080/profile (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2213153Z 	http://127.0.0.1:8080/search?username=admin (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2213781Z WARN-NEW: Cookie without SameSite Attribute [10054] x 2 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2214413Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2214837Z 	http://127.0.0.1:8080/ (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2215411Z FAIL-NEW: Missing Anti-clickjacking Header [10020] x 5 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2216137Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2216629Z 	http://127.0.0.1:8080/echo?msg=Hello (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2217168Z 	http://127.0.0.1:8080/files/ (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2217650Z 	http://127.0.0.1:8080/profile (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2218187Z 	http://127.0.0.1:8080/search?username=admin (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2218921Z FAIL-NEW: Server Leaks Version Information via "Server" HTTP Response Header Field [10036] x 5 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2222009Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2222708Z 	http://127.0.0.1:8080/echo?msg=Hello (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2223235Z 	http://127.0.0.1:8080/robots.txt (404 Not Found)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2223827Z 	http://127.0.0.1:8080/search?username=admin (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2224382Z 	http://127.0.0.1:8080/sitemap.xml (404 Not Found)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2225009Z FAIL-NEW: Content Security Policy (CSP) Header Not Set [10038] x 4 
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2225629Z 	http://127.0.0.1:8080 (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2226347Z 	http://127.0.0.1:8080/echo?msg=Hello (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2226941Z 	http://127.0.0.1:8080/search?username=admin (200 OK)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2227610Z 	http://127.0.0.1:8080/sitemap.xml (404 Not Found)
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2228287Z FAIL-NEW: 3	FAIL-INPROG: 0	WARN-NEW: 3	WARN-INPROG: 0	INFO: 0	IGNORE: 3	PASS: 53
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2965824Z [info] By default ZAP Docker container will fail if it identifies any alerts during the scan!
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.2998731Z ##[error]Scan action failed as ZAP has identified alerts, starting to analyze the results. Error: The process '/usr/bin/docker' failed with exit code 1
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.3009977Z Artifact name is valid!
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.3010716Z Root directory input is valid!
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.6132360Z Beginning upload of artifact content to blob storage
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.9144588Z Uploaded bytes 24886
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.9727801Z Finished uploading artifact content to blob storage!
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.9728930Z SHA256 digest of uploaded artifact zip is ed7240bf6af1b74d792b26de7230ff7991b3b0b952e4220c803d64a3cd563ebd
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:56.9730607Z Finalizing artifact upload
+DAST — OWASP ZAP	ZAP baseline scan	2026-12-18T06:10:57.4412098Z Artifact zap-raw-reports.zip successfully finalized. Artifact ID 17199788459

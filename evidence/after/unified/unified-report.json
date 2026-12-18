@@ -1,0 +1,64 @@
+{
+  "scans": [
+    {
+      "source": "Semgrep",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "Checkov",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "Dependency-Check",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "Trivy",
+      "status": "PRESENT",
+      "count": 0
+    },
+    {
+      "source": "ZAP",
+      "status": "PRESENT",
+      "count": 3
+    }
+  ],
+  "findings": [
+    {
+      "source": "ZAP",
+      "id": "10111",
+      "severity": "INFORMATIONAL",
+      "target": "http://127.0.0.1:8080/login [username]",
+      "title": "Authentication Request Identified",
+      "description": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+      "fix": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+      "score": "",
+      "origin": ""
+    },
+    {
+      "source": "ZAP",
+      "id": "10024",
+      "severity": "INFORMATIONAL",
+      "target": "http://127.0.0.1:8080/search?username=admin [username]",
+      "title": "Information Disclosure - Sensitive Information in URL",
+      "description": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+      "fix": "<p>Do not pass sensitive information in URIs.</p>",
+      "score": "",
+      "origin": ""
+    },
+    {
+      "source": "ZAP",
+      "id": "10112",
+      "severity": "INFORMATIONAL",
+      "target": "http://127.0.0.1:8080/login [session]",
+      "title": "Session Management Response Identified",
+      "description": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+      "fix": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+      "score": "",
+      "origin": ""
+    }
+  ]
+}

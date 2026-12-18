@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Fri, 18 Dec 2026 06:04:44 GMT
+Connection: keep-alive
+Content-Type: text/html; charset=utf-8
+Content-Length: 373
+Content-Security-Policy: default-src 'none'; script-src 'none'; style-src 'none'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Cache-Control: no-store
+
+<h1>DAST Demo App</h1>
+    <ul>
+      <li><a href="/echo?msg=Hello">Echo</a></li>
+      <li><a href="/search?username=admin">Поиск</a></li>
+      <li><a href="/login">Войти</a></li>
+      <li><a href="/profile">Профиль</a></li>
+      <li><a href="/admin">Администрирование</a></li>
+      <li><a href="/files/">Файлы</a></li>
+    </ul>

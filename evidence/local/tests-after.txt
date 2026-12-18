@@ -1,0 +1,18 @@
+test_absent_reports_are_missing (test_merge_reports.ReportTests.test_absent_reports_are_missing) ... ok
+test_corrupt_json_is_not_a_clean_scan (test_merge_reports.ReportTests.test_corrupt_json_is_not_a_clean_scan) ... ok
+test_scanner_text_is_escaped (test_merge_reports.ReportTests.test_scanner_text_is_escaped) ... ok
+test_authentication_and_roles (test_security.SecurityTests.test_authentication_and_roles) ... ok
+test_calculator_rejects_code (test_security.SecurityTests.test_calculator_rejects_code) ... ok
+test_csrf_and_cookie_flags (test_security.SecurityTests.test_csrf_and_cookie_flags) ... ok
+test_echo_is_data (test_security.SecurityTests.test_echo_is_data) ... ok
+test_file_disclosure (test_security.SecurityTests.test_file_disclosure) ... ok
+test_forged_cookies (test_security.SecurityTests.test_forged_cookies) ... ok
+test_headers_on_errors (test_security.SecurityTests.test_headers_on_errors) ... ok
+test_login_sqli_with_valid_csrf (test_security.SecurityTests.test_login_sqli_with_valid_csrf) ... ok
+test_password_hashes (test_security.SecurityTests.test_password_hashes) ... ok
+test_sqli_search (test_security.SecurityTests.test_sqli_search) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.860s
+
+OK
